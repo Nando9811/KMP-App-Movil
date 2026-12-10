@@ -1,0 +1,38 @@
+# Genera los instaladores de Windows de la app de escritorio (.msi y .exe).
+# jpackage solo crea instaladores de Windows en Windows, por eso corre en
+# una máquina Windows de GitHub. Se lanza a mano desde la pestaña Actions
+# (Run workflow) o al publicar una etiqueta v*.
+name: Instaladores de Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # JDK 21 para compilar el escritorio y JDK 25 para Gradle; ambos traen jpackage.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Crear instaladores
+        shell: bash
+        run: ./gradlew :desktopApp:packageMsi :desktopApp:packageExe --console=plain
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Equilibria-windows
+          path: |
+            desktopApp/build/compose/binaries/main/msi/*.msi
+            desktopApp/build/compose/binaries/main/exe/*.exe
+          if-no-files-found: error
