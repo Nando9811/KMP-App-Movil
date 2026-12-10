@@ -5,13 +5,15 @@ plugins {
 /*
  * Módulo compartido de Equilibria (Kotlin Multiplatform).
  *
- * Por ahora tiene un solo destino, jvm(), que usan tanto Android (:app) como
- * escritorio (:desktopApp): Android puede consumir bibliotecas JVM sin el
- * plugin de Android. Por eso el código vive en jvmMain y puede seguir usando
- * java.time.
+ * La lógica compartida (modelos, reglas, casos de uso y repositorios en
+ * memoria) vive en commonMain. Por ahora hay un solo destino, jvm(), que usan
+ * tanto Android (:app) como escritorio (:desktopApp): Android puede consumir
+ * bibliotecas JVM sin el plugin de Android. Con un solo destino, commonMain se
+ * compila como código JVM, así que puede seguir usando java.time.
  *
- * Para agregar web más adelante: crear el destino wasmJs(), pasar java.time a
- * kotlinx-datetime y mover el código a commonMain.
+ * Para agregar web u otro destino más adelante: crear el destino (por ejemplo
+ * wasmJs()) y pasar java.time a kotlinx-datetime y los demás usos de java.*
+ * (UUID, System.currentTimeMillis) a equivalentes de Kotlin común.
  */
 kotlin {
     jvmToolchain(21)

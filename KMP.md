@@ -3,7 +3,7 @@
 ## Módulos
 | Módulo | Qué tiene |
 |---|---|
-| `shared` | Lógica compartida: `domain` (modelos, reglas, casos de uso, interfaces de repositorios) y `data/memory` (repositorios en memoria, sin base de datos). |
+| `shared` | Lógica compartida en `shared/src/commonMain`: `domain` (modelos, reglas, casos de uso, interfaces de repositorios) y `data/memory` (repositorios en memoria, sin base de datos). |
 | `app` | App Android. Usa `shared`. Versión de prueba: su capa `data` guarda todo en el celular (`data/local/db`), sin Firebase. |
 | `desktopApp` | App de escritorio con Compose Multiplatform. Usa `shared` con repositorios en memoria. |
 
@@ -25,6 +25,9 @@ escribe una clase que implemente la interfaz (por ejemplo `ProgressRepository`) 
 `AppState` en lugar de la versión `InMemory...`.
 
 ## Web (más adelante)
-`shared` tiene un solo destino `jvm()` porque el dominio usa `java.time`. Para web:
-1. Cambiar `java.time` por `kotlinx-datetime`.
-2. Mover el código de `jvmMain` a `commonMain` y agregar `wasmJs()`.
+El código compartido ya está en `shared/src/commonMain`. `shared` tiene un solo
+destino, `jvm()`, y por eso `commonMain` se compila como JVM y puede usar
+`java.time`. Para web:
+1. Cambiar `java.time` por `kotlinx-datetime` (y `java.util.UUID` y
+   `System.currentTimeMillis` por sus equivalentes de Kotlin común).
+2. Agregar el destino `wasmJs()`.
