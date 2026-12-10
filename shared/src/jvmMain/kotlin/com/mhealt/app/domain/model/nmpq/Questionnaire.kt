@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Momento en que se responde el NMP-Q.
  *
- * @property id identificador que se guarda en Firestore (`initial` o `final`).
+ * @property id identificador que se guarda en la base de datos local (`initial` o `final`).
  * @since 0.10.0
  */
 enum class QuestionnaireType(val id: String) {

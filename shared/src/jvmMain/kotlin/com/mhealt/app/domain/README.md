@@ -115,7 +115,7 @@ lunes a domingo, perro).
 ### Consentimiento — `ConsentDocument`, `WithdrawFromStudyUseCase`
 - El consentimiento se acepta antes de iniciar sesión. Si cambia
   `ConsentDocument.VERSION`, se vuelve a pedir a todos.
-- Darse de baja marca la baja en Firestore o, si el usuario lo
+- Darse de baja marca la baja en la base de datos local o, si el usuario lo
   pide, borra todos sus datos. En ambos casos se cierra la sesión.
 
 ## Convenciones

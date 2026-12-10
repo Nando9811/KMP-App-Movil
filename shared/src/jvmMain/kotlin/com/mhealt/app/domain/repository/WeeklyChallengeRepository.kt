@@ -12,14 +12,14 @@ interface WeeklyChallengeRepository {
     /**
      * Todos los retos semanales ya evaluados del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getAll(uid: String): List<WeeklyChallengeResult>
 
     /**
      * Guarda el resultado de una semana solo si no estaba evaluada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param result resultado de la semana.
      * @return `false` si esa semana ya existía.
      */
@@ -28,7 +28,7 @@ interface WeeklyChallengeRepository {
     /**
      * Registra si el usuario aceptó el nuevo límite propuesto.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param weekId ID de la semana del reto.
      * @param accepted `true` si aceptó bajar el límite.
      * @param chosenMinutes límite que quedó configurado, en minutos.
@@ -38,7 +38,7 @@ interface WeeklyChallengeRepository {
     /**
      * Línea base de uso guardada con la sugerencia de límite.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return minutos diarios, o `null` si no hay sugerencia guardada.
      */
     suspend fun getBaselineMinutes(uid: String): Int?

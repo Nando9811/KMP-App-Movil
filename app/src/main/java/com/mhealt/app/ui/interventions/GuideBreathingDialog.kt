@@ -277,7 +277,7 @@ private suspend fun registerCompletedBreathing(sessionId: String): String {
                 sessionId = sessionId
             )
         }
-    } ?: return "No se pudo guardar el ejercicio. Revisa tu conexión."
+    } ?: return "No se pudo guardar el ejercicio. Inténtalo de nuevo."
 
     return when (result) {
         is TaskCompletionResult.Completed -> when {
@@ -286,6 +286,6 @@ private suspend fun registerCompletedBreathing(sessionId: String): String {
             else -> "+${result.awardedPoints} pts para tu progreso"
         }
         TaskCompletionResult.AlreadyDone -> "Ejercicio registrado."
-        is TaskCompletionResult.Error -> "No se pudo guardar el ejercicio. Revisa tu conexión."
+        is TaskCompletionResult.Error -> "No se pudo guardar el ejercicio. Inténtalo de nuevo."
     }
 }

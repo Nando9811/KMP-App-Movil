@@ -1,30 +1,30 @@
 package com.mhealt.app.data.repository
 
-import com.mhealt.app.data.remote.firebase.FirebaseAuthDataSource
+import com.mhealt.app.data.local.db.LocalAuthDataSource
 import com.mhealt.app.domain.model.AuthUser
 import com.mhealt.app.domain.repository.AuthRepository
 
 /**
  * Implementa el contrato AuthRepository.
- * Conecta la capa de dominio con Firebase Authentication
- * mediante FirebaseAuthDataSource.
+ * Conecta la capa de dominio con la sesión local
+ * mediante LocalAuthDataSource.
  *
  * @since 0.6.0
  */
 class AuthRepositoryImpl(
-    private val firebaseAuthDataSource: FirebaseAuthDataSource =
-        FirebaseAuthDataSource()
+    private val localAuthDataSource: LocalAuthDataSource =
+        LocalAuthDataSource()
 ) : AuthRepository {
 
     override suspend fun signInWithGoogle(idToken: String): AuthUser {
-        return firebaseAuthDataSource.signInWithGoogle(idToken)
+        return localAuthDataSource.signInWithGoogle(idToken)
     }
 
     override fun getCurrentUser(): AuthUser? {
-        return firebaseAuthDataSource.getCurrentUser()
+        return localAuthDataSource.getCurrentUser()
     }
 
     override suspend fun signOut() {
-        firebaseAuthDataSource.signOut()
+        localAuthDataSource.signOut()
     }
 }

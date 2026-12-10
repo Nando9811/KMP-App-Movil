@@ -40,7 +40,7 @@ private const val MAIN_ROUTE = "main"
  *    Antes, ProfileSetupGate pide los datos iniciales (nombre, edad, qué
  *    estudia, límite y sonido) si faltan, y QuestionnaireGate pide el NMP-Q
  *    inicial si falta y avisa del final cuando se habilita. Al entrar
- *    se sube la aceptación a Firestore.
+ *    se sube la aceptación a la base de datos local.
  *
  * Al cerrar sesión o darse de baja, regresa al inicio del flujo y borra la app del historial.
  *
@@ -113,7 +113,7 @@ fun RootNavigation() {
         }
 
         composable(MAIN_ROUTE) {
-            // Sube la aceptación del consentimiento si todavía no está en Firestore.
+            // Sube la aceptación del consentimiento si todavía no está en la base de datos local.
             LaunchedEffect(Unit) { ConsentSync.syncIfNeeded(context) }
 
             // Primero los datos iniciales (una sola vez) y luego el NMP-Q inicial.

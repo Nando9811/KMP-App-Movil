@@ -6,7 +6,7 @@ import kotlin.coroutines.cancellation.CancellationException
 /**
  * Da de baja al usuario.
  *
- * Si pide borrar sus datos, se eliminan todos de Firestore; si no, se
+ * Si pide borrar sus datos, se eliminan todos de la base de datos local; si no, se
  * conservan y solo se anota la fecha de la baja. Después la pantalla cierra
  * la sesión, y así la app deja de recoger datos.
  *
@@ -17,7 +17,7 @@ class WithdrawFromStudyUseCase(
 ) {
 
     /**
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param deleteData `true` para borrar todos la analítica de uso.
      * @return `true` si se completó; `false` si falló (por ejemplo, sin internet).
      */

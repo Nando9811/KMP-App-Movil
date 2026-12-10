@@ -20,7 +20,7 @@ class UpdatePetNameUseCase(
      *
      * Quita espacios de más y pone la primera letra en mayúscula. Solo acepta letras y espacios, con el largo de [UserProfile.PET_NAME_MIN_LENGTH] a [UserProfile.PET_NAME_MAX_LENGTH].
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param rawName nombre tal como lo escribió el usuario.
      * @return nombre guardado, no válido o error al guardar.
      */

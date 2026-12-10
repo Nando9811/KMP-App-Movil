@@ -5,9 +5,6 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 
-    // Propósito: Habilita la integración de Firebase con Android.
-    id("com.google.gms.google-services")
-
     // Documentación del código como sitio web: ./gradlew :app:dokkaGenerate
     id("org.jetbrains.dokka")
 }
@@ -35,8 +32,8 @@ android {
         // Google Play exige apuntar a una versión reciente de Android.
         targetSdk = 36
         // Subir versionCode en cada publicación (Play no acepta uno repetido).
-        versionCode = 4
-        versionName = "0.14.0"
+        versionCode = 5
+        versionName = "0.15.0"
     }
 
     signingConfigs {
@@ -92,19 +89,8 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.5")
     // Ejecución de tareas periódicas en segundo plano.
     implementation("androidx.work:work-runtime-ktx:2.10.1")
-    // Firebase: versiones administradas mediante Firebase BoM.
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
-    // Autenticación de usuarios.
-    implementation("com.google.firebase:firebase-auth")
-    // Almacenamiento de perfiles y datos de usuarios.
-    implementation("com.google.firebase:firebase-firestore")
-// Google Credential Manager para autenticación con Google.
-    implementation("androidx.credentials:credentials:1.5.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-    // Propósito: Permite integrar operaciones de Google Play Services
-// con corrutinas de Kotlin mediante await().
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+    // Versión de prueba: sin Firebase ni inicio de sesión con Google. Los datos
+    // se guardan en el celular (data/local/db/LocalFirestore).
 }
 
 // Configuración de Dokka (ver docs/GUIA_DOCUMENTACION.md).
@@ -131,7 +117,7 @@ dokka {
         // Enlace "ver código" de cada declaración al archivo en GitHub.
         sourceLink {
             localDirectory.set(file("src/main/java"))
-            remoteUrl("https://github.com/mae24072002/MHealt/tree/develop/app/src/main/java")
+            remoteUrl("https://github.com/Nando9811/KMP-App-Movil/tree/main/app/src/main/java")
             remoteLineSuffix.set("#L")
         }
     }

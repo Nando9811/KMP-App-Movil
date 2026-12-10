@@ -114,6 +114,6 @@ sealed class PurchaseResult {
     /** No alcanzan los puntos; faltan [missing]. */
     data class NotEnoughPoints(val missing: Int) : PurchaseResult()
 
-    /** Falló Firestore (por ejemplo, sin conexión). */
+    /** Falló la base de datos local (por ejemplo, sin conexión). */
     data class Error(val message: String?) : PurchaseResult()
 }

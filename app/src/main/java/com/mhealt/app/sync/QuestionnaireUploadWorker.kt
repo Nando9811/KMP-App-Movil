@@ -12,7 +12,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mhealt.app.data.local.preferences.QuestionnaireLocalStore
-import com.mhealt.app.data.remote.firebase.FirestoreQuestionnaireDataSource
+import com.mhealt.app.data.local.db.LocalQuestionnaireDataSource
 import com.mhealt.app.data.repository.BadgeRepositoryImpl
 import com.mhealt.app.domain.model.Badge
 import com.mhealt.app.domain.model.nmpq.NmpqScore
@@ -21,9 +21,9 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Sube a Firestore los cuestionarios NMP-Q que se respondieron sin internet.
+ * Sube a la base de datos local los cuestionarios NMP-Q que se respondieron sin internet.
  *
- * Solo corre con conexión. Si el cuestionario ya existía en Firestore (por
+ * Solo corre con conexión. Si el cuestionario ya existía en la base de datos local (por
  * ejemplo, respondido antes en otro celular), la copia local se descarta.
  * Al subir el final también da la insignia *Mira cuánto avanzaste*.
  *
@@ -36,7 +36,7 @@ class QuestionnaireUploadWorker(
 
     override suspend fun doWork(): Result {
         val uid = inputData.getString(KEY_UID) ?: return Result.failure()
-        val dataSource = FirestoreQuestionnaireDataSource()
+        val dataSource = LocalQuestionnaireDataSource()
 
         return try {
             QuestionnaireLocalStore.getPending(applicationContext, uid).forEach { pending ->
@@ -88,7 +88,7 @@ object QuestionnaireUploadScheduler {
     fun uploadWhenOnline(context: Context, uid: String) {
         val request = OneTimeWorkRequestBuilder<QuestionnaireUploadWorker>()
             .setConstraints(
-                Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+                Constraints.Builder().setRequiredNetworkType(NetworkType.NOT_REQUIRED).build()
             )
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
             .setInputData(workDataOf(KEY_UID to uid))

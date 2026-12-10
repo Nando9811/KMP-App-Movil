@@ -1,19 +1,14 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.Timestamp
 import java.util.Date
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.nmpq.Demographics
 import com.mhealt.app.domain.model.nmpq.NmpqScore
 import com.mhealt.app.domain.model.nmpq.QuestionnaireStatus
 import com.mhealt.app.domain.model.nmpq.QuestionnaireType
-import kotlinx.coroutines.tasks.await
 import kotlin.math.abs
 
 /**
- * Guarda y lee los cuestionarios NMP-Q en Firestore.
+ * Guarda y lee los cuestionarios NMP-Q en la base de datos local.
  * Estructura: users/{uid}/questionnaires/{initial|final} ->
  *   type, answers (20 valores de 1 a 7), scores (por dimensión), total,
  *   level, levelLabel, completedAt
@@ -24,8 +19,8 @@ import kotlin.math.abs
  *
  * @since 0.10.0
  */
-class FirestoreQuestionnaireDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalQuestionnaireDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun questionnaires(uid: String) =
@@ -34,9 +29,9 @@ class FirestoreQuestionnaireDataSource(
     /**
      * Lee los documentos `initial` y `final` de `users/{uid}/questionnaires`.
      *
-     * Si un cuestionario acaba de guardarse y Firestore aún no asigna la hora, se usa la hora del celular.
+     * Si un cuestionario acaba de guardarse y la base de datos local aún no asigna la hora, se usa la hora del celular.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return fechas de respuesta y datos generales del inicial.
      */
     suspend fun getStatus(uid: String): QuestionnaireStatus {
@@ -55,7 +50,7 @@ class FirestoreQuestionnaireDataSource(
      *
      * Guarda respuestas, puntajes, nivel y, en el inicial, los datos generales. En el final también guarda el total inicial, la diferencia y si el cambio es fiable según [NmpqScore.RELIABLE_CHANGE].
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param type cuestionario inicial o final; su `id` es el ID del documento.
      * @param answers 20 respuestas de 1 a 7.
      * @param score puntuación calculada.
@@ -113,7 +108,7 @@ class FirestoreQuestionnaireDataSource(
         }.await()
     }
 
-    // Fecha del cuestionario; mientras Firestore asigna la hora, se usa la del celular.
+    // Fecha del cuestionario; mientras la base de datos local asigna la hora, se usa la del celular.
     private fun DocumentSnapshot.completedAtOrNull(): Long? =
         if (!exists()) null
         else getTimestamp(FIELD_COMPLETED_AT)?.toDate()?.time ?: System.currentTimeMillis()

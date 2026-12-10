@@ -33,7 +33,7 @@ class CheckBadgesUseCase(
      *
      * Usa las actividades registradas, la mejor racha y el uso por franjas de los últimos [DAYS_TO_CHECK] días terminados (sin contar días anteriores a la creación de la cuenta).
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return insignias ganadas en esta revisión, ordenadas por número; vacía si no hay nuevas.
      */
     suspend operator fun invoke(uid: String): List<Badge> {

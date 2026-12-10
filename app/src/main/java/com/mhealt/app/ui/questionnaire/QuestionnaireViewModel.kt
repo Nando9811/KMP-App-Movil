@@ -162,7 +162,7 @@ class QuestionnaireViewModel(application: Application) : AndroidViewModel(applic
             } catch (exception: Exception) {
                 // Sin conexión y sin nada guardado en el celular: no se deja pasar
                 // sin el inicial (0.13.0). Si se responde ahora, se sube al haber
-                // internet; si ya estaba en Firestore, esa copia se descarta.
+                // internet; si ya estaba en la base de datos local, esa copia se descarta.
                 val setup = ProfileSetupPreference.get(getApplication(), uid)
                 _uiState.update {
                     it.copy(
@@ -303,7 +303,7 @@ class QuestionnaireViewModel(application: Application) : AndroidViewModel(applic
 
                     SubmitQuestionnaireResult.Error -> it.copy(
                         isSubmitting = false,
-                        errorMessage = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo; tus respuestas siguen aquí."
+                        errorMessage = "No se pudo guardar. Inténtalo de nuevo; tus respuestas siguen aquí."
                     )
                 }
             }
@@ -337,7 +337,7 @@ class QuestionnaireViewModel(application: Application) : AndroidViewModel(applic
         saveDecision(suggestion, goalPreference.getDailyGoalMinutes(), accepted = false)
     }
 
-    // Guarda en Firestore qué decidió el usuario y vuelve a la app.
+    // Guarda en la base de datos local qué decidió el usuario y vuelve a la app.
     private fun saveDecision(suggestion: LimitSuggestion, chosenMinutes: Int, accepted: Boolean) {
         val uid = getCurrentUserUseCase()?.uid ?: return finish()
         _uiState.update { it.copy(savingSuggestion = true) }
@@ -350,7 +350,7 @@ class QuestionnaireViewModel(application: Application) : AndroidViewModel(applic
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
-                // El límite ya quedó en el celular; el registro en Firestore no debe bloquear.
+                // El límite ya quedó en el celular; el registro en la base de datos local no debe bloquear.
             }
             finish()
         }

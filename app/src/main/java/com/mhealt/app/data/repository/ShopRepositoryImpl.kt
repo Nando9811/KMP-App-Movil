@@ -1,6 +1,6 @@
 package com.mhealt.app.data.repository
 
-import com.mhealt.app.data.remote.firebase.FirestoreShopDataSource
+import com.mhealt.app.data.local.db.LocalShopDataSource
 import com.mhealt.app.domain.model.pet.Cosmetic
 import com.mhealt.app.domain.model.pet.PetAppearance
 import com.mhealt.app.domain.model.pet.PurchaseResult
@@ -9,12 +9,12 @@ import com.mhealt.app.domain.repository.ShopRepository
 import kotlinx.coroutines.CancellationException
 
 /**
- * Implementa la tienda usando Firestore.
+ * Implementa la tienda usando la base de datos local.
  *
  * @since 0.13.0
  */
 class ShopRepositoryImpl(
-    private val dataSource: FirestoreShopDataSource = FirestoreShopDataSource()
+    private val dataSource: LocalShopDataSource = LocalShopDataSource()
 ) : ShopRepository {
 
     override suspend fun getState(uid: String): ShopState = dataSource.getState(uid)

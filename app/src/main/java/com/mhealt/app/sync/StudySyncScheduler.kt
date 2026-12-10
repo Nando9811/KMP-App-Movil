@@ -42,7 +42,7 @@ object StudySyncScheduler {
         val request = PeriodicWorkRequestBuilder<StudySyncWorker>(12, TimeUnit.HOURS)
             .setInitialDelay(delayToNextSlot(LocalDateTime.now()).toMinutes(), TimeUnit.MINUTES)
             .setConstraints(
-                Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+                Constraints.Builder().setRequiredNetworkType(NetworkType.NOT_REQUIRED).build()
             )
             .build()
 

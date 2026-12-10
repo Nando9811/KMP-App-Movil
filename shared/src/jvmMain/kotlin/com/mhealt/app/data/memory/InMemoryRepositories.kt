@@ -20,7 +20,7 @@ import java.util.UUID
 
 /*
  * Repositorios en memoria: guardan todo mientras la app está abierta y se
- * borran al cerrarla. Reemplazan a Firestore mientras no hay base de datos.
+ * borran al cerrarla. Reemplazan a la base de datos local mientras no hay base de datos.
  * Para conectar una base de datos después, basta con escribir otra clase que
  * implemente la misma interfaz y pasarla en lugar de estas.
  */

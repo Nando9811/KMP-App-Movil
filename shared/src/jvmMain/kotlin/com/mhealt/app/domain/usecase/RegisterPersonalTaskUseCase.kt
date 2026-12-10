@@ -20,7 +20,7 @@ class RegisterPersonalTaskUseCase(
      *
      * Quita los espacios de más del título antes de validarlo.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param title nombre escrito por el usuario; no vacío y de máximo [DailyProgress.PERSONAL_TITLE_MAX_LENGTH] caracteres.
      * @param difficulty dificultad elegida; define los puntos.

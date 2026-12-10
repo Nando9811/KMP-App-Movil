@@ -52,7 +52,7 @@ data class ShopUiState(
  * Tienda de accesorios y elección de mascota.
  *
  * Los cambios de apariencia se ven al instante (copia local, [PetAppearanceStore]) y se
- * guardan en Firestore; si no se pueden guardar, se deshacen.
+ * guardan en la base de datos local; si no se pueden guardar, se deshacen.
  *
  * @since 0.13.0
  */
@@ -147,7 +147,7 @@ class ShopViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(isBusy = false, message = "Te faltan ${result.missing} pts para ${item.title}.")
                 }
                 is PurchaseResult.Error -> _uiState.update {
-                    it.copy(isBusy = false, message = "No se pudo comprar. Revisa tu conexión.")
+                    it.copy(isBusy = false, message = "No se pudo comprar. Inténtalo de nuevo.")
                 }
             }
         }
@@ -173,7 +173,7 @@ class ShopViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update {
                     it.copy(
                         shop = it.shop.copy(appearance = previous),
-                        message = "No se pudo guardar el cambio. Revisa tu conexión."
+                        message = "No se pudo guardar el cambio. Inténtalo de nuevo."
                     )
                 }
                 PetAppearanceStore.save(getApplication(), previous)

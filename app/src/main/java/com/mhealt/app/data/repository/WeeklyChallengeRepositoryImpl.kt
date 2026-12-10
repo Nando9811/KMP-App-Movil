@@ -1,16 +1,16 @@
 package com.mhealt.app.data.repository
 
-import com.mhealt.app.data.remote.firebase.FirestoreWeeklyChallengeDataSource
+import com.mhealt.app.data.local.db.LocalWeeklyChallengeDataSource
 import com.mhealt.app.domain.model.WeeklyChallengeResult
 import com.mhealt.app.domain.repository.WeeklyChallengeRepository
 
 /**
- * Implementa el repositorio del reto semanal usando Firestore.
+ * Implementa el repositorio del reto semanal usando la base de datos local.
  *
  * @since 0.11.0
  */
 class WeeklyChallengeRepositoryImpl(
-    private val dataSource: FirestoreWeeklyChallengeDataSource = FirestoreWeeklyChallengeDataSource()
+    private val dataSource: LocalWeeklyChallengeDataSource = LocalWeeklyChallengeDataSource()
 ) : WeeklyChallengeRepository {
 
     override suspend fun getAll(uid: String): List<WeeklyChallengeResult> =

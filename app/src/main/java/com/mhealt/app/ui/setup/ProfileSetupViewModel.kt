@@ -59,9 +59,9 @@ data class ProfileSetupUiState(
  * Lógica de la pantalla de datos iniciales.
  *
  * - Al iniciar sesión revisa si la cuenta ya llenó sus datos: primero en
- *   el celular y, si no están, en Firestore (por si los llenó en otro
+ *   el celular y, si no están, en la base de datos local (por si los llenó en otro
  *   celular). Si no los encuentra, pide llenarlos antes de entrar a la app.
- * - Al guardar sube nombre, edad, sexo y programa a Firestore y deja en el
+ * - Al guardar sube nombre, edad, sexo y programa a la base de datos local y deja en el
  *   celular el límite diario (rige desde hoy, por ser el primero).
  * - Desde Perfil permite cambiar nombre, edad, sexo y programa. El sonido
  *   de los avisos se elige en Perfil → Ajustes de la app.
@@ -204,7 +204,7 @@ class ProfileSetupViewModel(application: Application) : AndroidViewModel(applica
                 throw exception
             } catch (exception: Exception) {
                 _uiState.update {
-                    it.copy(isSaving = false, errorMessage = "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.")
+                    it.copy(isSaving = false, errorMessage = "No se pudo guardar. Inténtalo de nuevo.")
                 }
                 return@launch
             }

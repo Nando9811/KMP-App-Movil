@@ -16,7 +16,7 @@ class RegisterPauseUseCase(
     /**
      * Registra una pausa saludable terminada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param durationMinutes duración de la pausa, en minutos.
      * @param pauseId identificador único de la pausa, creado al empezarla.

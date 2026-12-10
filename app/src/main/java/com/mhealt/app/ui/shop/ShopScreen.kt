@@ -129,7 +129,7 @@ fun ShopScreen(
 
             if (uiState.loadError) {
                 Text(
-                    text = "No se pudo cargar la tienda. Revisa tu conexión.",
+                    text = "No se pudo cargar la tienda. Inténtalo de nuevo.",
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )

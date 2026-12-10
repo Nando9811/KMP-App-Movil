@@ -1,25 +1,21 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.ActivityRecord
 import com.mhealt.app.domain.model.Badge
 import com.mhealt.app.domain.model.EarnedBadge
-import kotlinx.coroutines.tasks.await
 
 /**
- * Lee las actividades y las insignias del usuario en Firestore
+ * Lee las actividades y las insignias del usuario en la base de datos local
  * y guarda las insignias nuevas.
  * Estructura:
- *   users/{uid}/activities/{id}     -> actividades (las escribe FirestoreProgressDataSource)
+ *   users/{uid}/activities/{id}     -> actividades (las escribe LocalProgressDataSource)
  *   users/{uid}/badges/{BADGE_ID}   -> number, title, unlockedAt
  * El ID de la insignia es su nombre (ej. PRIMER_PASO): nunca se duplica.
  *
  * @since 0.8.0
  */
-class FirestoreBadgeDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalBadgeDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun userRef(uid: String) = firestore.collection(USERS).document(uid)
@@ -31,7 +27,7 @@ class FirestoreBadgeDataSource(
      *
      * Se ignoran documentos sin tipo o sin fecha.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return actividades ordenadas de la más reciente a la más antigua.
      */
     suspend fun getActivityRecords(uid: String): List<ActivityRecord> {
@@ -50,7 +46,7 @@ class FirestoreBadgeDataSource(
      *
      * Se ignoran documentos cuyo ID no es una insignia conocida.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getEarnedBadges(uid: String): List<EarnedBadge> {
         val snapshot = badges(uid).get().await()
@@ -69,7 +65,7 @@ class FirestoreBadgeDataSource(
      *
      * Como el ID del documento es el nombre de la insignia, nunca se duplica aunque dos revisiones ocurran a la vez.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param badges insignias que se quieren guardar.
      * @return solo las insignias que se crearon en esta llamada.
      */

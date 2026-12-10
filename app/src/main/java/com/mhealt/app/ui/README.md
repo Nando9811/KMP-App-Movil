@@ -63,9 +63,9 @@ botón Atrás no vuelve a la bienvenida ni a pantallas privadas.
 | Carpeta | Pantallas | ViewModel | Qué muestra |
 |---|---|---|---|
 | `splash/` | `SplashIntro` | — | Intro animada al abrir la app: el erizo camina y aparece el nombre. |
-| `consent/` | `ConsentScreen`, `ConsentDocumentScreen`, `ConsentSync` | — (guarda en `ConsentPreference`) | Resumen del consentimiento con casillas, documento completo y subida de la aceptación a Firestore. |
+| `consent/` | `ConsentScreen`, `ConsentDocumentScreen`, `ConsentSync` | — (guarda en `ConsentPreference`) | Resumen del consentimiento con casillas, documento completo y subida de la aceptación a la base de datos local. |
 | `setup/` | `ProfileSetupGate`, `ProfileSetupScreen`, `ProfileSetupRoute` | `ProfileSetupViewModel` | Datos iniciales después del primer inicio de sesión: nombre, edad, sexo, qué estudia y límite diario. Desde Perfil (Mis datos) se abre para editar, sin el límite. El sonido de los avisos se elige en Perfil → Ajustes de la app. |
-| `auth/` | `AuthRoute`, `WelcomeScreen` | `AuthViewModel` (se crea con `AuthViewModelFactory`) | Bienvenida, crear cuenta o iniciar sesión con Google. El mismo ViewModel cierra la sesión desde Perfil. |
+| `auth/` | `AuthRoute`, `WelcomeScreen` | `AuthViewModel` (se crea con `AuthViewModelFactory`) | Bienvenida, crear la cuenta de prueba o entrar con ella. El mismo ViewModel cierra la sesión desde Perfil. |
 | `questionnaire/` | `QuestionnaireGate`, `QuestionnaireScreen` | `QuestionnaireViewModel` | NMP-Q inicial obligatorio, aviso del final a los 14 días y límite sugerido. |
 | `home/` | `HomeScreen` | `HomeViewModel` | El erizo y su ánimo, racha, reto semanal, tareas del día y tareas personales. |
 | `monitoring/` | `MonitoringPagerScreen`, `MonitoringScreen`, `ScreenFrequencyScreen`, `AppUsageScreen`, `MonitoringComponents` | `MonitoringViewModel` | Uso por día con historial de 7 días, encendidos de pantalla, apps más usadas y franjas. |
@@ -73,7 +73,7 @@ botón Atrás no vuelve a la bienvenida ni a pantallas privadas.
 | `interventions/` | `InterventionsScreen`, `HealthyBreaksDialog`, `GuideBreathingDialog`, `VisualRestDialog` | — | Pausas saludables con temporizador (1, 3 o 5 pts según la duración), respiración guiada con sonido de fondo (5 pts la primera del día) y descanso visual. |
 | `progress/` | `ProgressScreen`, `SummaryTab`, `ActivitiesTab`, `PetTab` | `ProgressViewModel` (Actividades y Mascota), `SummaryViewModel` (Resumen) | Resumen por día y semana, historial de actividades, nivel, insignias y acceso a la tienda. |
 | `shop/` | `ShopScreen` | `ShopViewModel` | Tienda: elegir mascota (erizo, gato o perro, estos dos con insignia) y comprar o ponerse gorros, gafas, prendas y fondos con los puntos. |
-| `profile/` | `ProfileRoute`, `ProfileScreen` | `ProfileViewModel` | Datos de Google, nombre del erizo, estado de permisos, intervenciones activas, NMP-Q, consentimiento, baja de la cuenta y cierre de sesión. |
+| `profile/` | `ProfileRoute`, `ProfileScreen` | `ProfileViewModel` | Datos de la cuenta de prueba, nombre del erizo, estado de permisos, intervenciones activas, NMP-Q, consentimiento, baja de la cuenta y cierre de sesión. |
 
 Las pantallas con sufijo `Route` conectan el ViewModel y las acciones (abrir
 ajustes, cerrar sesión); la pantalla `Screen` solo dibuja lo que recibe.
@@ -107,7 +107,7 @@ casos de uso directamente, porque la app no usa inyección de dependencias.
 
 ## Convenciones
 
-- El trabajo pesado (Firestore, estadísticas de uso) se hace con
+- El trabajo pesado (la base de datos local, estadísticas de uso) se hace con
   `withContext(Dispatchers.IO)` dentro de `viewModelScope`.
 - Las pantallas vuelven a cargar sus datos al volver al frente con
   `LifecycleEventEffect(Lifecycle.Event.ON_RESUME)`.

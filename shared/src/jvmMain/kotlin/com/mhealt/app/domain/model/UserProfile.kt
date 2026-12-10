@@ -8,7 +8,7 @@ import com.mhealt.app.domain.model.pet.PetAppearance
  * Se guarda en `users/{uid}`; usar el UID como ID del documento impide perfiles
  * duplicados.
  *
- * @property uid Identificador de Firebase Authentication.
+ * @property uid Identificador del usuario.
  * @property name Nombre de la cuenta de Google.
  * @property email Correo de la cuenta de Google.
  * @property photoUrl URL de la foto de perfil de Google.
@@ -20,7 +20,7 @@ data class UserProfile(
     val name: String?,
     val email: String?,
     val photoUrl: String?,
-    /** Fecha de creación en milisegundos. Es null hasta que Firestore la asigna. */
+    /** Fecha de creación en milisegundos. Es null hasta que la base de datos local la asigna. */
     val createdAt: Long? = null,
     /** Nombre que el usuario le puso al erizo (null = todavía tiene el nombre por defecto). */
     val petName: String? = null,

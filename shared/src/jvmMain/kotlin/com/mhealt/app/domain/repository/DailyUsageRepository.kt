@@ -4,7 +4,7 @@ import com.mhealt.app.domain.model.DailyUsageSummary
 
 /**
  * Define cómo se guardan y leen los resúmenes diarios de uso
- * sin depender directamente de Firestore.
+ * sin depender directamente de la base de datos local.
  *
  * @since 0.8.0
  */
@@ -13,7 +13,7 @@ interface DailyUsageRepository {
     /**
      * Indica cuáles fechas ya tienen resumen guardado.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param dates fechas a consultar, en formato `yyyy-MM-dd`.
      * @return subconjunto de [dates] que ya existen.
      */
@@ -22,7 +22,7 @@ interface DailyUsageRepository {
     /**
      * Guarda los resúmenes indicados; si ya existían, se reemplazan.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param summaries resúmenes a guardar, uno por día.
      */
     suspend fun saveSummaries(uid: String, summaries: List<DailyUsageSummary>)
@@ -30,7 +30,7 @@ interface DailyUsageRepository {
     /**
      * Lee los resúmenes guardados entre dos fechas, ambas incluidas.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param fromDate fecha inicial, `yyyy-MM-dd`.
      * @param toDate fecha final, `yyyy-MM-dd`.
      */

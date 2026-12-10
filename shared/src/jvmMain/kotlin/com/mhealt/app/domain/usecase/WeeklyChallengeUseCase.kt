@@ -53,7 +53,7 @@ class WeeklyChallengeUseCase(
      *
      * Un día cuenta como cumplido si tiene bono de límite o si su uso no pasó del límite de ese día. Si la semana anterior se superó, guarda la insignia *Reto superado* y propone un límite menor.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param limitMinutes límite diario actual, en minutos (base de la propuesta).
      * @param limitFor límite que regía cada día, en minutos.
      * @return semana en curso, resultado recién evaluado y propuesta pendiente.

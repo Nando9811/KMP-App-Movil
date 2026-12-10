@@ -1,22 +1,18 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
 import com.mhealt.app.domain.model.ProfileSetup
-import com.google.firebase.firestore.SetOptions
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.UserProfile
-import kotlinx.coroutines.tasks.await
 
 /**
- * Gestiona la comunicación directa con Cloud Firestore
+ * Gestiona la comunicación directa con Cloud la base de datos local
  * para leer y crear el perfil del usuario.
  * Estructura: users/{uid} -> uid, name, email, photoUrl, createdAt, petName, totalPoints, spentPoints, selectedPet, equipped,
  * preferredName, age, sex, program, setupCompletedAt (datos iniciales, desde 0.13.0)
  *
  * @since 0.6.0
  */
-class FirestoreUserDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalUserDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private val users = firestore.collection(USERS_COLLECTION)
@@ -24,7 +20,7 @@ class FirestoreUserDataSource(
     /**
      * Lee el perfil de `users/{uid}`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return el perfil, o `null` si el documento no existe.
      */
     suspend fun getProfile(uid: String): UserProfile? {
@@ -39,7 +35,7 @@ class FirestoreUserDataSource(
             photoUrl = snapshot.getString(FIELD_PHOTO_URL),
             createdAt = snapshot.getTimestamp(FIELD_CREATED_AT)?.toDate()?.time,
             petName = snapshot.getString(FIELD_PET_NAME),
-            appearance = FirestoreShopDataSource.appearanceOf(snapshot)
+            appearance = LocalShopDataSource.appearanceOf(snapshot)
         )
     }
 
@@ -63,7 +59,7 @@ class FirestoreUserDataSource(
     /**
      * Cambia solo el campo `petName`, sin tocar el resto del perfil.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param petName nombre ya validado.
      * @throws Exception si el documento no existe o no se pudo guardar.
      */
@@ -74,7 +70,7 @@ class FirestoreUserDataSource(
     /**
      * Lee los datos iniciales de `users/{uid}`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return los datos, o `null` si todavía no los llenó.
      * @since 0.13.0
      */
@@ -92,7 +88,7 @@ class FirestoreUserDataSource(
     /**
      * Guarda los datos iniciales en `users/{uid}` sin tocar el resto del perfil.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param setup datos ya validados.
      * @since 0.13.0
      */

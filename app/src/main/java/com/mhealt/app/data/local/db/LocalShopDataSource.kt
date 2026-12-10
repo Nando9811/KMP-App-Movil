@@ -1,18 +1,14 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.pet.Cosmetic
 import com.mhealt.app.domain.model.pet.CosmeticSlot
 import com.mhealt.app.domain.model.pet.PetAppearance
 import com.mhealt.app.domain.model.pet.PetType
 import com.mhealt.app.domain.model.pet.PurchaseResult
 import com.mhealt.app.domain.model.pet.ShopState
-import kotlinx.coroutines.tasks.await
 
 /**
- * Tienda de accesorios y apariencia de la mascota en Firestore.
+ * Tienda de accesorios y apariencia de la mascota en la base de datos local.
  *
  * Estructura:
  *   users/{uid}                         -> totalPoints, spentPoints, selectedPet, equipped {HAT: "GORRA", ...}
@@ -23,8 +19,8 @@ import kotlinx.coroutines.tasks.await
  *
  * @since 0.13.0
  */
-class FirestoreShopDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalShopDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun userRef(uid: String) = firestore.collection(USERS).document(uid)
@@ -33,8 +29,8 @@ class FirestoreShopDataSource(
     /**
      * Lee puntos, compras y apariencia.
      *
-     * @param uid ID del usuario en Firebase.
-     * @throws Exception si Firestore falla.
+     * @param uid ID del usuario.
+     * @throws Exception si la base de datos local falla.
      */
     suspend fun getState(uid: String): ShopState {
         val user = userRef(uid).get().await()
@@ -53,7 +49,7 @@ class FirestoreShopDataSource(
      * Compra [item] en una transacción: comprueba que no lo tenga y que le alcancen los puntos,
      * guarda la compra y suma su precio a `spentPoints`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param item accesorio que se compra.
      * @throws Exception si la transacción falla.
      */
@@ -89,9 +85,9 @@ class FirestoreShopDataSource(
     /**
      * Guarda la mascota elegida y los accesorios puestos en el perfil.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param appearance apariencia nueva.
-     * @throws Exception si Firestore falla.
+     * @throws Exception si la base de datos local falla.
      */
     suspend fun saveAppearance(uid: String, appearance: PetAppearance) {
         userRef(uid).update(
@@ -102,7 +98,7 @@ class FirestoreShopDataSource(
         ).await()
     }
 
-    /** Constantes y funciones de apoyo de [FirestoreShopDataSource]. */
+    /** Constantes y funciones de apoyo de [LocalShopDataSource]. */
     companion object {
         private const val USERS = "users"
         private const val PURCHASES = "purchases"

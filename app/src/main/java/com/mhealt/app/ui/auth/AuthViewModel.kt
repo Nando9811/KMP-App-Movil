@@ -79,7 +79,7 @@ class AuthViewModel(
      *
      * Si la cuenta no corresponde al modo, o falla la conexión, deja un error en [uiState] y no deja la sesión abierta.
      *
-     * @param idToken token de Google obtenido con Credential Manager.
+     * @param idToken token de acceso (en la versión de prueba, uno fijo).
      * @param isRegistration `true` para crear cuenta, `false` para iniciar sesión.
      */
     fun authenticateWithGoogle(idToken: String, isRegistration: Boolean) {
@@ -120,10 +120,10 @@ class AuthViewModel(
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
-                Log.e(TAG, "Error al acceder con Google", exception)
+                Log.e(TAG, "Error al acceder", exception)
                 showError(
                     title = "No pudimos completar el acceso",
-                    message = "Hubo un problema de conexión. No se creó ni modificó " +
+                    message = "Hubo un problema. No se creó ni modificó " +
                             "ningún perfil. Intenta nuevamente.",
                     action = null
                 )

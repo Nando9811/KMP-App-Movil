@@ -24,7 +24,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mhealt.app.data.remote.google.GoogleSignInDataSource
+import com.mhealt.app.data.local.db.LocalSignInDataSource
 import com.mhealt.app.domain.model.nmpq.QuestionnaireStatus
 import com.mhealt.app.monitoring.usage.UsagePermissionManager
 import com.mhealt.app.data.local.preferences.ConsentPreference
@@ -43,11 +43,11 @@ import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Conecta ProfileScreen con los datos reales de MHealt.
- * - Usuario de Google (AuthViewModel).
+ * - Usuario de prueba (AuthViewModel).
  * - Resumen de intervenciones y recordatorios (preferencias guardadas).
  * - Estado de los permisos de uso y notificaciones.
- * - Datos personales, mascota y estado del NMP-Q (ProfileViewModel, Firestore).
- * - Cierre de sesión: limpia Credential Manager, cierra Firebase
+ * - Datos personales, mascota y estado del NMP-Q (ProfileViewModel, la base de datos local).
+ * - Cierre de sesión: cierra la sesión de prueba
  *   y avisa con onSignedOut para volver a la bienvenida.
  * - Consentimiento (desde 0.12.0): abre el documento aceptado y permite darse
  *   de baja; al darse de baja borra la aceptación local y cierra la sesión, así
@@ -68,14 +68,14 @@ fun ProfileRoute(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val googleSignIn = remember(context) { GoogleSignInDataSource(context) }
+    val signIn = remember { LocalSignInDataSource() }
     val startFinalQuestionnaire = LocalStartFinalQuestionnaire.current
 
     val uiState by authViewModel.uiState.collectAsStateWithLifecycle()
     val extras by profileViewModel.uiState.collectAsStateWithLifecycle()
     var signOutRequested by remember { mutableStateOf(false) }
 
-    // Vuelve a leer preferencias, permisos y datos de Firestore cada vez que la
+    // Vuelve a leer preferencias, permisos y datos de la base de datos local cada vez que la
     // pantalla se muestra (por ejemplo, al regresar de los ajustes del teléfono).
     var refreshKey by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -99,7 +99,7 @@ fun ProfileRoute(
         }
     }
 
-    // Cierra Credential Manager y Firebase; onSignedOut llega por el efecto de arriba.
+    // Cierra la sesión de prueba; onSignedOut llega por el efecto de arriba.
     fun signOut() {
         signOutRequested = true
         // La configuración de la cuenta se queda guardada en el celular, pero
@@ -108,14 +108,14 @@ fun ProfileRoute(
         // Los avisos ya mostrados son de esta cuenta: se quitan de la barra (0.13.0).
         NotificationManagerCompat.from(context).cancelAll()
         scope.launch {
-            // Si falla la limpieza de Credential Manager, igual cerramos
-            // la sesión de Firebase: lo importante es no dejar acceso abierto.
+            // Si falla la limpieza de la credencial, igual cerramos
+            // la sesión: lo importante es no dejar acceso abierto.
             try {
-                googleSignIn.clearCredentialState()
+                signIn.clearCredentialState()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // Se ignora: la sesión de Firebase se cierra a continuación.
+                // Se ignora: la sesión se cierra a continuación.
             }
             authViewModel.signOut()
         }

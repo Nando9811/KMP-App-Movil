@@ -1,10 +1,5 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
-import kotlinx.coroutines.tasks.await
 import java.util.Date
 
 /**
@@ -14,8 +9,8 @@ import java.util.Date
  *
  * @since 0.12.0
  */
-class FirestoreConsentDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalConsentDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private val users = firestore.collection(USERS_COLLECTION)
@@ -23,7 +18,7 @@ class FirestoreConsentDataSource(
     /**
      * Guarda la aceptación sin tocar el resto del perfil. Borra una baja anterior.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param version versión del texto aceptado.
      * @param acceptedAt fecha de aceptación en milisegundos.
      */
@@ -41,7 +36,7 @@ class FirestoreConsentDataSource(
     /**
      * Anota la fecha de la baja con la hora del servidor.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun saveWithdrawal(uid: String) {
         users.document(uid)
@@ -56,13 +51,13 @@ class FirestoreConsentDataSource(
      * Borra los documentos de todas las subcolecciones del usuario y después
      * el documento `users/{uid}`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun deleteAllData(uid: String) {
         val userDocument = users.document(uid)
         for (name in SUBCOLLECTIONS) {
             val documents = userDocument.collection(name).get().await().documents
-            // Firestore acepta hasta 500 operaciones por lote.
+            // La base de datos local acepta hasta 500 operaciones por lote.
             documents.chunked(BATCH_LIMIT).forEach { chunk ->
                 val batch = firestore.batch()
                 chunk.forEach { batch.delete(it.reference) }

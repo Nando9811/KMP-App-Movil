@@ -94,7 +94,7 @@ data class SummaryUiState(
 /**
  * Estado de Progreso > Resumen.
  * Carga las últimas 4 semanas una sola vez y permite moverse por días o semanas
- * sin volver a consultar Firestore.
+ * sin volver a consultar la base de datos local.
  *
  * @since 0.9.0
  */

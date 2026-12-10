@@ -50,7 +50,7 @@ existe el evento de pantalla apagada ni el conteo de encendidos.
 El resumen de un día ya terminado (`DailyUsageSummary`) lo arma
 `DeviceDailyUsageSource`, que está en `data/device/` porque implementa el
 contrato `domain/repository/DailyUsageSource`, pero usa estos servicios. Lo
-usan la sincronización con Firestore, el bono de límite, las insignias, el
+usan la sincronización con la base de datos local, el bono de límite, las insignias, el
 límite sugerido y el resumen de Progreso. El resumen trae:
 
 - `totalMinutes`: uso total del día.
@@ -63,7 +63,7 @@ límite sugerido y el resumen de Progreso. El resumen trae:
 
 **Privacidad:** el resumen guarda solo totales. Los nombres de otras
 aplicaciones se muestran en la pantalla de Monitoreo, pero nunca se envían a
-Firestore.
+la base de datos local.
 
 Un día **sin registros** devuelve `null` (no es lo mismo que 0 minutos) y no se
 guarda.
@@ -71,7 +71,7 @@ guarda.
 ## Limitaciones a tener en cuenta
 
 - Android conserva los eventos detallados solo unos días (aprox. 7 a 10).
-  Por eso la app guarda el resumen diario en Firestore (ver `sync/`).
+  Por eso la app guarda el resumen diario en la base de datos local (ver `sync/`).
 - El tiempo incluye la pantalla de inicio del launcher, porque Android la
   registra como una app más.
 
@@ -84,6 +84,6 @@ completo en el [README general](../../../../../../../../README.md#versiones)).
 |---|---|---|
 | `0.13.0` | `service/DayResultCache` (resultados por día en memoria); `service/StudyUsageService` (minutos por tipo de app y uso de otras apps en los 15 minutos tras un aviso) | `UsageStatsService`, `ScreenFrequencyService`, `AppUsageService`: los días terminados se calculan una sola vez y hoy se reutiliza 30 s. `UsageStatsService.hasRecords` ya no cuenta los eventos del día anterior. |
 | `0.12.0` | — | `DeviceDailyUsageSource` pasa a `data/device/`. |
-| `0.8.0` | `DeviceDailyUsageSource`: resumen diario para Firestore, insignias y bono | — |
+| `0.8.0` | `DeviceDailyUsageSource`: resumen diario para la base de datos local, insignias y bono | — |
 | `0.7.0` | — | `AppUsageService`: uso por franja del día y franja principal de cada app |
 | `0.2.0` | Carpeta creada: `UsageStatsService`, `ScreenFrequencyService`, `AppUsageService`, `UsagePermissionManager` | — |

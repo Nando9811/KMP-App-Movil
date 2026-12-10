@@ -1,26 +1,25 @@
-# Política de privacidad de Equilibria
+# Política de privacidad de Equilibria (versión de prueba)
 
-*Plantilla. Antes de publicar la app, completa los datos del responsable y del
-contacto, y revisa que la lista de datos coincida con lo que hace la versión
-publicada.*
+*Plantilla. Antes de compartir la app, completa los datos del responsable y del
+contacto, y revisa que lo descrito coincida con la versión que entregas.*
 
 Equilibria es una aplicación móvil de bienestar digital que ayuda a regular el
-uso del smartphone.
+uso del smartphone. Esta es una **versión de prueba**: no tiene servidor, no se
+conecta a ninguna base de datos en línea y no usa el inicio de sesión con Google.
 
 Responsable: *[nombre del responsable]*.
 
 ## Quién puede usarla
 
-Personas mayores de 18 años. Antes de usarla, la app muestra los términos de uso
+Personas entre 18 y 26 años. Antes de usarla, la app muestra los términos de uso
 y privacidad y pide aceptarlos.
 
-## Qué datos se recogen
+## Qué datos guarda la app
 
-Se guardan en Firebase (Google) los siguientes datos:
+Todo se guarda **solo en el celular**, en el almacenamiento privado de la app:
 
-- Nombre y correo de la cuenta de Google con la que se inicia sesión.
 - El nombre con el que la persona quiere que la app la llame, su edad, su sexo
-  y qué estudia o a qué se dedica.
+  y qué estudia.
 - Respuestas y puntaje del cuestionario NMP-Q.
 - Tiempo de uso diario del celular, veces que se enciende la pantalla y minutos
   por franja del día.
@@ -30,19 +29,13 @@ Se guardan en Firebase (Google) los siguientes datos:
 - Avisos de la app: cuántos se reciben de cada tipo, si sonaron o vibraron, si el
   modo silencio los calló, si se abrieron y cuántos minutos se usaron otras apps
   en los 15 minutos siguientes.
-- Configuración de la app (sonido, volumen, vibración, avisos del límite,
-  intervenciones, recordatorios, límite diario y modo concentración) y la hora de
-  cada cambio.
-- Tareas, pausas, puntos, insignias, retos y compras de accesorios dentro de la app,
-  incluidas las tareas que se empiezan y se cancelan.
-- Versión de Equilibria y de Android del celular.
+- Configuración de la app y la hora de cada cambio.
+- Tareas, pausas, puntos, insignias, retos, compras de accesorios y notas.
 
-Los datos se guardan primero en el celular y se suben dos veces al día (hacia el
-mediodía y la medianoche). Los puntos, tareas y cuestionarios se guardan al momento.
-
-**No salen del celular:** las notas que se escriben en las tareas y los nombres de
-las aplicaciones usadas. La app **no** accede a contactos, llamadas, mensajes,
-fotos, archivos, micrófono ni ubicación, y no muestra publicidad.
+**Nada sale del celular:** la app no envía datos por internet. Tampoco accede a
+contactos, llamadas, mensajes, fotos, archivos, micrófono ni ubicación, y no
+muestra publicidad. La copia de seguridad de Android está desactivada, así que
+los datos no se copian a la nube.
 
 ## Permisos del celular
 
@@ -55,31 +48,18 @@ fotos, archivos, micrófono ni ubicación, y no muestra publicidad.
 
 ## Para qué se usan
 
-Para que la app funcione (medir el uso, mostrar el progreso y guardar la
-configuración en la cuenta) y para mejorarla con estadísticas agregadas.
-
-## Quién accede y dónde se guardan
-
-Solo el responsable de la app tiene acceso a la base de datos. Los datos se
-almacenan en Firebase (Google LLC), cuyos servidores pueden estar en otros países.
-No se venden ni se comparten con terceros. La comunicación con Firebase está cifrada.
+Solo para que la app funcione: medir el uso, mostrar el progreso y guardar la
+configuración.
 
 ## Cuánto tiempo se conservan
 
-Mientras la cuenta exista. Al eliminar la cuenta se borran.
+Mientras la app esté instalada. Desinstalarla borra todos los datos.
 
 ## Eliminación de datos
 
-Desde **Perfil → Darme de baja** se puede dejar de usar la cuenta y, si se elige, borrar todos los
-datos guardados en Firebase. También se puede pedir la eliminación escribiendo al
-contacto de abajo.
-
-## Derechos
-
-Toda persona puede conocer, actualizar, corregir y eliminar sus datos y revocar la
-autorización en cualquier momento, según la ley de protección de datos que aplique.
-Las respuestas del NMP-Q se consideran datos sensibles y no es obligatorio
-entregarlas.
+Desde **Perfil → Darme de baja** se puede dejar de usar la cuenta de prueba y, si
+se elige, borrar todos los datos. También se borran al desinstalar la app o con
+*Ajustes de Android → Apps → Equilibria → Almacenamiento → Borrar datos*.
 
 ## Contacto
 

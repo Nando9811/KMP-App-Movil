@@ -1,7 +1,7 @@
 # data/local/preferences — Configuración guardada en el celular
 
 Guarda las preferencias del usuario con `SharedPreferences`, es decir, **solo en
-el celular**: no se suben a Firestore, se pierden al desinstalar la app y no se
+el celular**: no van a la base de datos local, se pierden al desinstalar la app y no se
 comparten entre dispositivos.
 
 ## Archivos
@@ -12,7 +12,7 @@ comparten entre dispositivos.
 | `ReminderPreference` | `mhealt_reminder_preferences__<uid>` | Recordatorio diario activo, hora y minuto | Desactivado, 8:00 |
 | `InterventionPreference` | `mhealt_intervention_preferences__<uid>` | Pausas saludables activas y su duración (1, 3, 5 o 10 min), respiración guiada activa, descanso visual activo | Todo desactivado, 5 min |
 | `VisualRestPreference` | `mhealt_visual_rest_preferences` | Seguimiento del descanso visual: uso acumulado al último descanso y al último aviso | Se reinicia cada día |
-| `ConsentPreference` | `mhealt_consent_preferences` | Versión y fecha del consentimiento aceptado, y para qué cuenta ya se subió a Firestore | Sin aceptar |
+| `ConsentPreference` | `mhealt_consent_preferences` | Versión y fecha del consentimiento aceptado, y para qué cuenta ya se copió a la base de datos local | Sin aceptar |
 | `SoundPreference` | `mhealt_sound_preferences__<uid>` | Sonido elegido para los avisos (clave de `NotificationSound`) | Erizo |
 | `ProfileSetupPreference` | `mhealt_profile_setup` | Copia de los datos iniciales de cada cuenta (nombre, edad, programa), con claves por UID | Sin datos |
 | `PetAnimationPreference` | `mhealt_pet_preferences__<uid>` | Si la mascota se muestra animada o quieta | Animada |

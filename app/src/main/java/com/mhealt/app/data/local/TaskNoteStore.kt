@@ -3,7 +3,7 @@ package com.mhealt.app.data.local
 import android.content.Context
 
 /**
- * Guarda las notas de las tareas SOLO en el celular (nunca en Firestore).
+ * Guarda las notas de las tareas SOLO en el celular (nunca en la base de datos local).
  * Cada nota se separa por usuario, día y tarea, así cada cuenta ve solo las suyas.
  *
  * @since 0.10.0
@@ -18,7 +18,7 @@ class TaskNoteStore(context: Context) {
     /**
      * Nota guardada de una tarea.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param taskId ID de la tarea en el catálogo.
      * @return el texto de la nota, o vacío si no hay.
@@ -31,7 +31,7 @@ class TaskNoteStore(context: Context) {
      *
      * Quita los espacios de los extremos y corta el texto a [MAX_LENGTH] caracteres. Si la nota queda vacía, se borra.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param taskId ID de la tarea en el catálogo.
      * @param text texto escrito por el usuario.

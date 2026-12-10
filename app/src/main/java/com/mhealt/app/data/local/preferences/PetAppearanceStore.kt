@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * Copia local de la apariencia de la mascota (mascota elegida y accesorios puestos).
  *
- * La fuente de verdad es el perfil en Firestore; esta copia sirve para dibujar la
+ * La fuente de verdad es el perfil en la base de datos local; esta copia sirve para dibujar la
  * mascota al instante, sin conexión y en las notificaciones. Se guarda por cuenta
  * ([AccountPreferences]) y avisa a las pantallas abiertas cuando cambia.
  *

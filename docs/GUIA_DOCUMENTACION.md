@@ -77,7 +77,7 @@ la documentación generada. Úsalo solo dentro de las funciones para explicar el
 2. **Reglas de negocio** que aplica, con una explicación breve
    cuando no sea obvia por el código.
 3. **Unidades y formatos**: minutos o milisegundos, `yyyy-MM-dd`, rangos (1 a 7).
-4. **Efectos secundarios**: escribe en Firestore, programa un worker, guarda en
+4. **Efectos secundarios**: escribe en la base de datos local, programa un worker, guarda en
    preferencias, muestra una notificación.
 5. **Casos borde**: qué pasa sin permiso, sin conexión, sin sesión o sin datos.
 6. **Hilos**: si debe llamarse fuera del hilo principal (por ejemplo, porque
@@ -92,7 +92,7 @@ la documentación generada. Úsalo solo dentro de las funciones para explicar el
 | `@param` | Cada parámetro de una función o constructor | `@param date Día en formato yyyy-MM-dd.` |
 | `@property` | Propiedades declaradas en el constructor de una clase | `@property points Puntos ganados ese día (0 a 100).` |
 | `@return` | Lo que devuelve, si no es `Unit` | `@return Minutos de uso, o null si no hay permiso.` |
-| `@throws` | Excepciones que la función deja salir | `@throws FirebaseFirestoreException si falla la transacción.` |
+| `@throws` | Excepciones que la función deja salir | `@throws Exception si falla la transacción.` |
 | `@see` | Otra clase o función relacionada | `@see StreakCalculator` |
 | `@since` | Versión en que se agregó (ver sección 7) | `@since 0.8.0` |
 | `[Nombre]` | Enlace a otra declaración dentro del texto | `Devuelve [TaskCompletionResult.AlreadyDone] si…` |
@@ -114,20 +114,20 @@ muestre bien.
  * Es idempotente: si la tarea ya se registró ese día, no se guarda de nuevo
  * ni suma puntos.
  *
- * @property progressRepository Dónde se guarda el progreso (Firestore).
+ * @property progressRepository Dónde se guarda el progreso (la base de datos local).
  * @since 0.8.0
  */
 class CompleteTaskUseCase(
     private val progressRepository: ProgressRepository
 ) {
     /**
-     * @param uid UID de Firebase del usuario.
+     * @param uid ID del usuario.
      * @param date Día de la tarea, en formato `yyyy-MM-dd`.
      * @param task Tarea del catálogo que se completó.
      * @return [TaskCompletionResult.Completed] con los puntos otorgados (pueden
      *   ser 0 si ya se llegó al tope diario), o [TaskCompletionResult.AlreadyDone]
      *   si ya estaba registrada.
-     * @throws FirebaseFirestoreException si no se puede guardar.
+     * @throws Exception si no se puede guardar.
      */
     suspend operator fun invoke(uid: String, date: String, task: ActivityTask): TaskCompletionResult
 }
@@ -136,7 +136,7 @@ class CompleteTaskUseCase(
 ### Interfaz de repositorio (`domain/repository`)
 
 Documenta **el contrato**: qué garantiza cualquier implementación, no cómo lo hace
-Firestore.
+la base de datos local.
 
 ```kotlin
 /**
@@ -224,7 +224,7 @@ Documenta la clase, cada función pública (eventos de la pantalla) y el `UiStat
 data class HomeUiState(...)
 
 /**
- * Vuelve a consultar el uso de hoy y el progreso en Firestore.
+ * Vuelve a consultar el uso de hoy y el progreso en la base de datos local.
  * Se llama cada vez que Inicio vuelve al frente.
  */
 fun refresh()
@@ -261,7 +261,7 @@ Cuándo corre, con qué restricciones y qué hace si no puede trabajar.
 
 ```kotlin
 /**
- * Guarda en Firestore los resúmenes diarios de uso que falten.
+ * Guarda en la base de datos local los resúmenes diarios de uso que falten.
  *
  * Corre cada 12 horas y al abrir la app, solo con conexión a internet.
  * Si no hay sesión o no hay permiso de datos de uso, termina sin hacer nada.
@@ -329,7 +329,7 @@ Antes de pedir revisión, comprueba:
 
 - [ ] Toda clase, función y propiedad pública nueva tiene KDoc.
 - [ ] Los parámetros con unidades, formatos o rangos los indican.
-- [ ] Se mencionan los efectos secundarios (Firestore, workers, preferencias).
+- [ ] Se mencionan los efectos secundarios (la base de datos local, workers, preferencias).
 - [ ] Los elementos nuevos tienen `@since` con la próxima versión.
 - [ ] El README de la carpeta refleja el cambio (descripción y *Historial por versión*).
 - [ ] No queda código comentado ni comentarios desactualizados.

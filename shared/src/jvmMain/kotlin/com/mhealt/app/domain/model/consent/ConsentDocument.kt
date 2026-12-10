@@ -43,8 +43,9 @@ object ConsentDocument {
      * Versión del texto. Se guarda junto con la aceptación.
      *
      * 2.0: texto general de términos y privacidad.
+     * 2.1: versión de prueba; los datos se guardan solo en el celular.
      */
-    const val VERSION = "2.0"
+    const val VERSION = "2.1"
 
     /** Correo de contacto que se muestra en el resumen y en el documento. */
     const val CONTACT = "contacto@ejemplo.com"
@@ -68,19 +69,15 @@ object ConsentDocument {
         ),
         ConsentCard(
             "Qué datos usamos",
-            "Tu nombre y correo de Google, el nombre con el que quieres que te llamemos, " +
+            "El nombre con el que quieres que te llamemos, " +
                     "tu edad, sexo y qué estudias, tu tiempo de uso total y por tipo de app " +
                     "(sin nombres de apps), los encendidos de pantalla, cómo recibes y " +
                     "respondes a los avisos, tu configuración, tus respuestas del NMP-Q " +
-                    "y tu progreso. Se suben al mediodía y a medianoche."
-        ),
-        ConsentCard(
-            "Qué no sale de tu celular",
-            "Tus notas y los nombres de las apps que usas."
+                    "y tu progreso. Esta es una versión de prueba: todo se guarda solo en este celular."
         ),
         ConsentCard(
             "Quién los ve",
-            "Solo el responsable de la app. No se venden ni se comparten con terceros."
+            "Nadie más: en esta versión de prueba no se envía nada a ningún servidor."
         ),
         ConsentCard(
             "Puedes darte de baja",
@@ -116,9 +113,8 @@ object ConsentDocument {
         ),
         ConsentSection(
             "3. Datos que se recogen",
-            paragraphs = listOf("Se guardan en Firebase (Google) los siguientes datos:"),
+            paragraphs = listOf("Se guardan en tu celular los siguientes datos:"),
             bullets = listOf(
-                "Nombre y correo de tu cuenta de Google, para identificarte en la app.",
                 "El nombre con el que quieres que te llamemos, tu edad, tu sexo " +
                         "(masculino, femenino, otro o prefiero no decirlo) y qué estudias, " +
                         "que indicas al configurar tu cuenta.",
@@ -137,32 +133,29 @@ object ConsentDocument {
                 "Puntos, actividades, insignias, rachas y retos dentro de la app.",
                 "Versión de Equilibria y de Android de tu celular."
             ),
-            closing = "Estos datos se guardan primero en tu celular y se suben dos veces al " +
-                    "día, al mediodía y a medianoche (o en cuanto haya internet). No salen de " +
-                    "tu celular: tus notas, los nombres de las apps que usas, tus contactos, " +
-                    "tus llamadas ni tu ubicación."
+            closing = "En esta versión de prueba ningún dato sale de tu celular: no hay " +
+                    "servidor ni cuenta en línea. La app no accede a tus contactos, tus " +
+                    "llamadas ni tu ubicación."
         ),
         ConsentSection(
             "4. Para qué se usan",
             paragraphs = listOf(
-                "Para que la app funcione (medir tu uso, mostrar tu progreso y guardar tu " +
-                        "configuración en tu cuenta) y para mejorarla con estadísticas agregadas."
+                "Solo para que la app funcione: medir tu uso, mostrar tu progreso y guardar " +
+                        "tu configuración."
             )
         ),
         ConsentSection(
             "5. Dónde se guardan y quién accede",
             paragraphs = listOf(
-                "Los datos se almacenan en Firebase, un servicio de Google LLC cuyos " +
-                        "servidores pueden estar en otros países. Al aceptar, autorizas " +
-                        "esta transferencia internacional. Solo el responsable de la app " +
-                        "tiene acceso a la base de datos."
+                "Los datos se guardan en un archivo privado de la app dentro de tu celular. " +
+                        "Nadie más tiene acceso a ellos."
             )
         ),
         ConsentSection(
             "6. Tiempo de conservación",
             paragraphs = listOf(
-                "Los datos se conservan mientras tu cuenta exista. Al darte de baja puedes " +
-                        "pedir que se borren."
+                "Los datos se conservan mientras la app esté instalada. Al darte de baja " +
+                        "puedes borrarlos, y al desinstalar la app se borran todos."
             )
         ),
         ConsentSection(
@@ -180,8 +173,7 @@ object ConsentDocument {
             paragraphs = listOf(
                 "Puedes darte de baja en cualquier momento desde Perfil → Darme de baja. " +
                         "Al hacerlo, la app deja de recoger datos. Los datos recogidos hasta " +
-                        "ese momento se conservan, salvo que pidas su eliminación, que puedes " +
-                        "hacer desde la misma opción o escribiendo al contacto."
+                        "ese momento se conservan, salvo que elijas borrarlos en la misma opción."
             )
         ),
         ConsentSection(

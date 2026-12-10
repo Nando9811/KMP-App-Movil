@@ -41,7 +41,7 @@ enum class Badge(
     CUERPO_Y_MENTE(14, "Cuerpo y mente", "Haz una pausa y una respiración guiada cada día de una semana (lun–dom)");
 
     /**
-     * ID del documento en Firestore (`users/{uid}/badges/{id}`); es el nombre de la constante, por ejemplo `PRIMER_PASO`.
+     * ID del documento en la base de datos local (`users/{uid}/badges/{id}`); es el nombre de la constante, por ejemplo `PRIMER_PASO`.
      */
     val id: String
         get() = name
@@ -59,7 +59,7 @@ enum class Badge(
  * Insignia ya ganada por el usuario.
  *
  * @property badge Insignia ganada.
- * @property unlockedAt Momento en que se ganó, en milisegundos; null mientras Firestore asigna la hora del servidor.
+ * @property unlockedAt Momento en que se ganó, en milisegundos; null mientras la base de datos local asigna la hora del servidor.
  */
 data class EarnedBadge(
     val badge: Badge,

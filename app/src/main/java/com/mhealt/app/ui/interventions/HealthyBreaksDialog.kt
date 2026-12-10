@@ -60,7 +60,7 @@ private const val SAVE_TIMEOUT_MILLIS = 15_000L
  * Pausa saludable con temporizador.
  * Desde 0.13.0 corre en pantalla completa como las tareas ([FocusSessionScreen]): no se puede
  * salir sin cancelar y, según los ajustes, la app se fija y el celular solo deja pasar llamadas.
- * Al completarla la registra en Firestore y suma puntos
+ * Al completarla la registra en la base de datos local y suma puntos
  * (solo las 3 primeras pausas del día).
  *
  * @since 0.4.0
@@ -252,7 +252,7 @@ private suspend fun registerCompletedPause(durationMinutes: Int, pauseId: String
                 pauseId = pauseId
             )
         }
-    } ?: return "No se pudo guardar la pausa. Revisa tu conexión."
+    } ?: return "No se pudo guardar la pausa. Inténtalo de nuevo."
 
     return when (result) {
         is TaskCompletionResult.Completed -> when {
@@ -263,6 +263,6 @@ private suspend fun registerCompletedPause(durationMinutes: Int, pauseId: String
             else -> "+${result.awardedPoints} pts para tu progreso"
         }
         TaskCompletionResult.AlreadyDone -> "Pausa registrada."
-        is TaskCompletionResult.Error -> "No se pudo guardar la pausa. Revisa tu conexión."
+        is TaskCompletionResult.Error -> "No se pudo guardar la pausa. Inténtalo de nuevo."
     }
 }

@@ -1,8 +1,5 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import kotlinx.coroutines.tasks.await
 
 /**
  * Guarda los analítica diaria de uso (0.13.0).
@@ -12,8 +9,8 @@ import kotlinx.coroutines.tasks.await
  *
  * @since 0.13.0
  */
-class FirestoreStudyDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalStudyDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     /**

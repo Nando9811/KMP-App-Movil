@@ -14,21 +14,21 @@ interface BadgeRepository {
     /**
      * Todas las actividades registradas, de la más reciente a la más antigua.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getActivityRecords(uid: String): List<ActivityRecord>
 
     /**
      * Insignias que el usuario ya ganó.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getEarnedBadges(uid: String): List<EarnedBadge>
 
     /**
      * Guarda las insignias que todavía no existan.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param badges insignias que el usuario cumple ahora.
      * @return solo las insignias que se crearon en esta llamada.
      */

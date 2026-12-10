@@ -197,7 +197,7 @@ class ProgressViewModel(application: Application) : AndroidViewModel(application
                     PetNameResult.Invalid -> it.copy(savingPetName = false, message = "Usa de 2 a 15 letras para el nombre.")
                     PetNameResult.Error -> it.copy(
                         savingPetName = false,
-                        message = "No se pudo guardar el nombre. Revisa tu conexión."
+                        message = "No se pudo guardar el nombre. Inténtalo de nuevo."
                     )
                 }
             }

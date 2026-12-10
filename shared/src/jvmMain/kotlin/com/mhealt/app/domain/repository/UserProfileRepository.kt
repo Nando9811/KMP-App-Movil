@@ -5,7 +5,7 @@ import com.mhealt.app.domain.model.UserProfile
 
 /**
  * Define las operaciones sobre el perfil del usuario
- * sin depender directamente de Firestore.
+ * sin depender directamente de la base de datos local.
  *
  * @since 0.6.0
  */
@@ -14,7 +14,7 @@ interface UserProfileRepository {
     /**
      * Perfil del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return el perfil, o `null` si todavía no existe.
      */
     suspend fun getProfile(uid: String): UserProfile?
@@ -29,7 +29,7 @@ interface UserProfileRepository {
     /**
      * Guarda el nombre del erizo.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param petName nombre ya validado.
      * @throws Exception si no se pudo guardar.
      */
@@ -38,7 +38,7 @@ interface UserProfileRepository {
     /**
      * Datos iniciales del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return los datos, o `null` si todavía no los llenó.
      * @since 0.13.0
      */
@@ -47,7 +47,7 @@ interface UserProfileRepository {
     /**
      * Guarda los datos iniciales del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param setup datos ya validados.
      * @throws Exception si no se pudo guardar.
      * @since 0.13.0

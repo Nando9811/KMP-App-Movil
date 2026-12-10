@@ -17,6 +17,6 @@ sealed class PersonalTaskResult {
     data object LimitReached : PersonalTaskResult()
     /** El título está vacío o supera los 40 caracteres. */
     data object InvalidTitle : PersonalTaskResult()
-    /** No se pudo guardar (sin conexión u otro error de Firestore). */
+    /** No se pudo guardar (sin conexión u otro error de la base de datos local). */
     data object Error : PersonalTaskResult()
 }

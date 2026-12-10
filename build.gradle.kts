@@ -10,9 +10,6 @@ plugins {
     // Compose Multiplatform para la app de escritorio.
     id("org.jetbrains.compose") version "1.11.0" apply false
 
-    // Plugin para conectar la aplicación Android con Firebase.
-    id("com.google.gms.google-services") version "4.4.2" apply false
-
     // Genera la documentación del código (KDoc) como sitio web.
     id("org.jetbrains.dokka") version "2.3.0" apply false
 }

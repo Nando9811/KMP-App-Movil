@@ -240,7 +240,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val uid = getCurrentUserUseCase()?.uid ?: return
         val date = today()
 
-        // Mientras carga Firestore se muestran las tareas automáticas del día,
+        // Mientras carga la base de datos local se muestran las tareas automáticas del día,
         // así se ven aunque no haya conexión.
         if (_uiState.value.dailyTasks.isEmpty()) {
             _uiState.update { it.copy(dailyTasks = getDailyTasksUseCase(uid, date)) }
@@ -396,7 +396,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
                     PetNameResult.Error -> current.copy(
                         savingPetName = false,
-                        message = "No se pudo guardar el nombre. Revisa tu conexión."
+                        message = "No se pudo guardar el nombre. Inténtalo de nuevo."
                     )
                 }
             }
@@ -441,7 +441,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
                     is TaskCompletionResult.Error -> current.copy(
                         savingTaskId = null,
-                        message = "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+                        message = "No se pudo guardar. Inténtalo de nuevo."
                     )
                 }
             }
@@ -493,7 +493,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
                     TaskSwapResult.Error -> current.copy(
                         swappingSlot = null,
-                        message = "No se pudo cambiar la tarea. Revisa tu conexión."
+                        message = "No se pudo cambiar la tarea. Inténtalo de nuevo."
                     )
                 }
             }
@@ -560,7 +560,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
                     PersonalTaskResult.Error -> current.copy(
                         savingPersonal = false,
-                        message = "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo."
+                        message = "No se pudo guardar. Inténtalo de nuevo."
                     )
                 }
             }

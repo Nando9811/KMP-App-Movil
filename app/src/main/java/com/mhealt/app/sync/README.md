@@ -1,6 +1,6 @@
-# sync — Subida de la analítica de uso a Firestore
+# sync — Paso de la analítica de uso a la base de datos local
 
-Sube a Firestore, **dos veces al día (hacia las 12:05 y las 00:05)**, el resumen
+Guarda en la base de datos local del celular, **dos veces al día (hacia las 12:05 y las 00:05)**, el resumen
 de uso de los días terminados y la analítica diaria de uso. Es necesario
 porque Android conserva los eventos de uso solo unos días.
 
@@ -13,7 +13,7 @@ al momento porque la app los necesita para funcionar.
 |---|---|
 | `StudySyncScheduler` | Programa la subida periódica de 12 horas que empieza en la próxima 00:05 o 12:05 (`mhealt_study_sync_twice_daily`). Cancela la sincronización anterior (`mhealt_daily_usage_sync`). |
 | `StudySyncWorker` | Ejecuta `SyncDailyUsageUseCase` y sube `studyDaily/{fecha}`. |
-| `QuestionnaireUploadWorker` / `QuestionnaireUploadScheduler` | Sube el NMP-Q que se respondió sin internet, solo con conexión (`mhealt_nmpq_upload_<uid>`). |
+| `QuestionnaireUploadWorker` / `QuestionnaireUploadScheduler` | Guarda en la base local el NMP-Q que quedó pendiente (ya no espera conexión) (`mhealt_nmpq_upload_<uid>`). |
 
 ## Cuándo se sube
 

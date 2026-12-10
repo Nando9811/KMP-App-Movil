@@ -1,22 +1,17 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldPath
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.DailyUsageSummary
-import kotlinx.coroutines.tasks.await
 
 /**
- * Gestiona la comunicación con Cloud Firestore para los
+ * Gestiona la comunicación con Cloud la base de datos local para los
  * resúmenes diarios de uso.
  * Estructura: users/{uid}/dailyUsage/{yyyy-MM-dd} -> date, totalMinutes,
  * screenActivations, minutesByPeriod, equilibriaMinutes, equilibriaOpens, savedAt
  *
  * @since 0.8.0
  */
-class FirestoreDailyUsageDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalDailyUsageDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun dailyUsage(uid: String) =
@@ -27,8 +22,8 @@ class FirestoreDailyUsageDataSource(
     /**
      * Indica cuáles fechas ya tienen documento en `dailyUsage`.
      *
-     * @param uid ID del usuario en Firebase.
-     * @param dates fechas `yyyy-MM-dd`; máximo 30, por el límite de `whereIn` de Firestore.
+     * @param uid ID del usuario.
+     * @param dates fechas `yyyy-MM-dd`; máximo 30, por el límite de `whereIn` de la base de datos local.
      * @return subconjunto de [dates] que ya existen.
      */
     suspend fun getStoredDates(uid: String, dates: List<String>): Set<String> {
@@ -47,7 +42,7 @@ class FirestoreDailyUsageDataSource(
      *
      * La fecha es el ID del documento, así que un día nunca se duplica: si ya existía, se reemplaza.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param summaries resúmenes a guardar.
      */
     suspend fun saveSummaries(uid: String, summaries: List<DailyUsageSummary>) {
@@ -76,7 +71,7 @@ class FirestoreDailyUsageDataSource(
      *
      * Como el ID es la fecha `yyyy-MM-dd`, el orden alfabético coincide con el de los días. Se ignoran documentos sin `totalMinutes`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param fromDate fecha inicial.
      * @param toDate fecha final.
      * @return resúmenes ordenados por fecha.

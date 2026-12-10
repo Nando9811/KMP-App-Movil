@@ -9,19 +9,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.GetCredentialException
-import androidx.credentials.exceptions.NoCredentialException
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mhealt.app.data.remote.google.GoogleSignInDataSource
+import com.mhealt.app.data.local.db.LocalSignInDataSource
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Conecta WelcomeScreen con la autenticación real.
- * 1. Abre el selector de cuentas de Google (Credential Manager).
- * 2. Entrega el ID Token a AuthViewModel junto con el modo elegido
+ * Conecta WelcomeScreen con el acceso de la versión de prueba.
+ * 1. Pide el token fijo de [LocalSignInDataSource] (no hay selector de Google).
+ * 2. Entrega el token a AuthViewModel junto con el modo elegido
  *    (crear cuenta o iniciar sesión).
  * 3. Cuando existe un usuario autenticado con perfil, avisa con onAuthenticated.
  *
@@ -34,13 +31,13 @@ fun AuthRoute(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val googleSignIn = remember(context) { GoogleSignInDataSource(context) }
+    val signIn = remember { LocalSignInDataSource() }
 
     val uiState by authViewModel.uiState.collectAsStateWithLifecycle()
 
     var mode by rememberSaveable { mutableStateOf(AuthMode.LOGIN) }
 
-    // Errores del selector de Google (antes de llegar a Firebase).
+    // Errores antes de abrir la sesión de prueba.
     var googleError by remember { mutableStateOf<String?>(null) }
     var isPickingAccount by remember { mutableStateOf(false) }
 
@@ -57,20 +54,11 @@ fun AuthRoute(
             authViewModel.clearError()
             isPickingAccount = true
             try {
-                val idToken = googleSignIn.getGoogleIdToken()
+                val idToken = signIn.getToken()
                 authViewModel.authenticateWithGoogle(
                     idToken = idToken,
                     isRegistration = selectedMode == AuthMode.REGISTER
                 )
-            } catch (e: GetCredentialCancellationException) {
-                googleError = "Cancelaste la selección de la cuenta. " +
-                        "No se creó ni modificó ningún perfil."
-            } catch (e: NoCredentialException) {
-                googleError = "No encontramos cuentas de Google en este dispositivo. " +
-                        "Agrega una en los ajustes del teléfono e intenta de nuevo."
-            } catch (e: GetCredentialException) {
-                googleError = "No pudimos conectar con Google. " +
-                        "Revisa tu conexión e intenta de nuevo."
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

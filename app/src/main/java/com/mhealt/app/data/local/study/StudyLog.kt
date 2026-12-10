@@ -19,7 +19,7 @@ import java.time.ZoneId
 /**
  * Tipos de aviso que se cuentan para la analítica de uso.
  *
- * @property key nombre que se guarda en Firestore.
+ * @property key nombre que se guarda en la base de datos local.
  * @since 0.13.0
  */
 enum class StudyNotificationType(val key: String) {
@@ -37,7 +37,7 @@ enum class StudyNotificationType(val key: String) {
 }
 
 /**
- * Registro local de la analítica de uso de cada día (0.13.0), que se sube a Firestore dos
+ * Registro local de la analítica de uso de cada día (0.13.0), que se sube a la base de datos local dos
  * veces al día (`StudySyncWorker`, al mediodía y a medianoche).
  *
  * Se guarda por cuenta ([AccountPreferences]) y por fecha, en JSON:

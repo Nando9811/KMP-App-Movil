@@ -25,7 +25,7 @@ class SwapDailyTaskUseCase(
      *
      * Solo se permite un cambio por posición y no se puede cambiar una tarea ya completada. La nueva tarea no repite ninguna de las del día.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param currentTasks tareas del día que se muestran.
      * @param slot posición de la tarea a cambiar.

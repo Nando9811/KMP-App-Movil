@@ -49,7 +49,6 @@ private val CardBg = Color(0xFFF6F5F1)
 private val Coral = Color(0xFFC4452D)
 private val CoralLight = Color(0xFFFBEAE6)
 private val GoogleBorder = Color(0xFFD3D8DC)
-private val GoogleBlue = Color(0xFF4285F4)
 
 /**
  * Opción elegida en el selector de la bienvenida: crear cuenta o iniciar sesión.
@@ -75,7 +74,7 @@ data class WelcomeError(
 /**
  * Pantalla de bienvenida de Equilibria.
  * Muestra al erizo, el selector "Crear cuenta / Iniciar sesión" y el botón
- * "Continuar con Google". No conoce Firebase ni Credential Manager:
+ * "Entrar con la cuenta de prueba". No conoce la base de datos:
  * recibe el modo y el error ya calculados y avisa de cada acción.
  *
  * @since 0.6.0
@@ -154,7 +153,7 @@ fun WelcomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        // Botón Continuar con Google.
+        // Botón de acceso con la cuenta de prueba (sin Google ni servidor).
         OutlinedButton(
             onClick = onContinueWithGoogle,
             enabled = !isLoading,
@@ -171,17 +170,11 @@ fun WelcomeScreen(
                     color = Teal
                 )
                 Spacer(modifier = Modifier.width(10.dp))
-                Text(text = "Conectando con Google...", color = Ink)
+                Text(text = "Entrando...", color = Ink)
             } else {
                 Text(
-                    text = "G",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = GoogleBlue
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = "Continuar con Google",
+                    text = if (mode == AuthMode.REGISTER) "Crear cuenta de prueba"
+                    else "Entrar con la cuenta de prueba",
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                     color = Ink
@@ -191,9 +184,9 @@ fun WelcomeScreen(
 
         Text(
             text = if (mode == AuthMode.REGISTER) {
-                "Crearemos tu perfil con el nombre y el correo de tu cuenta de Google."
+                "Versión de prueba: no se usa tu cuenta de Google y tus datos se guardan solo en este celular."
             } else {
-                "Entrarás a tu perfil con tu cuenta de Google."
+                "Versión de prueba: tus datos se guardan solo en este celular."
             },
             fontSize = 12.sp,
             color = Muted,

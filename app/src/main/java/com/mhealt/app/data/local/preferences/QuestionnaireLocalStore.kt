@@ -10,13 +10,13 @@ import org.json.JSONObject
 /**
  * Copia en el celular de los cuestionarios NMP-Q de cada cuenta.
  *
- * - **Pendientes**: respuestas que no se pudieron subir a Firestore (sin
+ * - **Pendientes**: respuestas que no se pudieron subir a la base de datos local (sin
  *   internet). Se guardan aquí hasta que `QuestionnaireUploadWorker` las sube.
  * - **Respondidos**: cuándo se respondió cada cuestionario, para que la app
  *   sepa sin conexión que ya no tiene que pedirlo.
  *
  * Las respuestas no salen del celular por ninguna otra vía y se borran en
- * cuanto llegan a Firestore.
+ * cuanto llegan a la base de datos local.
  *
  * @since 0.13.0
  */
@@ -59,7 +59,7 @@ object QuestionnaireLocalStore {
         }
     }
 
-    /** Cuestionarios de la cuenta que aún no llegan a Firestore. */
+    /** Cuestionarios de la cuenta que aún no llegan a la base de datos local. */
     fun getPending(context: Context, uid: String): List<Pending> =
         QuestionnaireType.entries.mapNotNull { type ->
             val raw = prefs(context).getString(pendingKey(uid, type), null) ?: return@mapNotNull null
@@ -83,12 +83,12 @@ object QuestionnaireLocalStore {
             }.getOrNull()
         }
 
-    /** Borra un pendiente que ya se subió (o que ya existía en Firestore). */
+    /** Borra un pendiente que ya se subió (o que ya existía en la base de datos local). */
     fun removePending(context: Context, uid: String, type: QuestionnaireType) {
         prefs(context).edit { remove(pendingKey(uid, type)) }
     }
 
-    /** Anota cuándo se respondió un cuestionario, según Firestore. */
+    /** Anota cuándo se respondió un cuestionario, según la base de datos local. */
     fun markDone(context: Context, uid: String, type: QuestionnaireType, completedAt: Long) {
         prefs(context).edit { putLong(doneKey(uid, type), completedAt) }
     }

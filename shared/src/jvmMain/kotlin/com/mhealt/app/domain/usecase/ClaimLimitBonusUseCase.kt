@@ -13,7 +13,7 @@ import java.time.ZoneId
  * quedó dentro del límite diario.
  * - Revisa ayer y anteayer, por si un día el usuario no abrió la app.
  * - No premia días anteriores a la creación de la cuenta.
- * - Cada día se premia una sola vez (Firestore lo garantiza con un ID único).
+ * - Cada día se premia una sola vez (la base de datos local lo garantiza con un ID único).
  * - Desde la 0.13.0 cada día se compara con el límite que regía ese día.
  *
  * @since 0.8.0
@@ -29,7 +29,7 @@ class ClaimLimitBonusUseCase(
      *
      * Revisa los últimos [DAYS_TO_CHECK] días terminados, sin contar días anteriores a la creación de la cuenta. Cada día recibe el bono una sola vez.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param limitFor límite de cada día, en minutos; un día con límite 0 o menor no se premia.
      * @return bonos nuevos otorgados; vacía si no hubo.
      */

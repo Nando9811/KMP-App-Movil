@@ -27,14 +27,12 @@ Datos que se guardan solo en el celular, como las notas de las tareas.
 Configuración guardada solo en el celular: límite diario, recordatorio,
 intervenciones, seguimiento del descanso visual y aceptación del consentimiento.
 
-# Package com.mhealt.app.data.remote.firebase
+# Package com.mhealt.app.data.local.db
 
-Fuentes de datos de Firebase Authentication y Cloud Firestore. Cada clase lee o
-escribe una parte del documento `users/{uid}` y sus subcolecciones.
-
-# Package com.mhealt.app.data.remote.google
-
-Inicio de sesión con Google mediante Credential Manager.
+Base de datos local de la versión de prueba (`LocalFirestore`, un archivo JSON en
+el celular con la misma forma de uso que Cloud Firestore), sus fuentes de datos
+(cada clase lee o escribe una parte del documento `users/{uid}` y sus
+subcolecciones) y la cuenta de prueba (`LocalSession`).
 
 # Package com.mhealt.app.data.repository
 
@@ -63,7 +61,7 @@ orientativo y límite diario sugerido.
 # Package com.mhealt.app.domain.repository
 
 Contratos (interfaces) que el dominio necesita para leer y guardar datos sin
-depender de Firebase ni de Android.
+depender de la base de datos ni de Android.
 
 # Package com.mhealt.app.domain.usecase
 
@@ -86,16 +84,16 @@ recordatorio diario y descanso visual.
 
 # Package com.mhealt.app.sync
 
-Respaldo periódico del resumen diario de uso en Firestore.
+Paso periódico del resumen diario de uso y la analítica a la base de datos local.
 
 # Package com.mhealt.app.ui.auth
 
-Bienvenida, crear cuenta e iniciar sesión con Google, y su ViewModel.
+Bienvenida, crear la cuenta de prueba e iniciar sesión, y su ViewModel.
 
 # Package com.mhealt.app.ui.consent
 
-Términos y privacidad: resumen con casillas, documento completo y subida de
-la aceptación a Firestore al iniciar sesión.
+Términos y privacidad: resumen con casillas, documento completo y registro de
+la aceptación en la base de datos local al iniciar sesión.
 
 # Package com.mhealt.app.ui.components
 

@@ -3,7 +3,7 @@ package com.mhealt.app.domain.model
 /**
  * Actividad saludable del catálogo, sin usar el celular.
  *
- * @property id Identificador único dentro del catálogo; se guarda en Firestore.
+ * @property id Identificador único dentro del catálogo; se guarda en la base de datos local.
  * @property category Categoría, `Mindfulness` o `Habilidades blandas`.
  * @property difficulty Dificultad; determina los puntos.
  * @property title Título corto que se muestra en la tarjeta.

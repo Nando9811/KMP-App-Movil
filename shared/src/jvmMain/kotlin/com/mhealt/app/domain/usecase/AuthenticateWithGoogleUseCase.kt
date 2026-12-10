@@ -7,11 +7,11 @@ import com.mhealt.app.domain.repository.UserProfileRepository
 
 /**
  * Aplica las reglas de crear cuenta e iniciar sesión.
- * 1. Autentica con Google en Firebase.
- * 2. Revisa si existe el perfil en Firestore.
+ * 1. Autentica con Google en la base de datos local.
+ * 2. Revisa si existe el perfil en la base de datos local.
  * 3. Crear cuenta: crea el perfil solo si no existe (sin duplicados).
  *    Iniciar sesión: entra solo si el perfil existe.
- * Si el acceso no corresponde, cierra la sesión de Firebase para no dejar
+ * Si el acceso no corresponde, cierra la sesión para no dejar
  * a nadie autenticado sin perfil.
  *
  * @since 0.6.0

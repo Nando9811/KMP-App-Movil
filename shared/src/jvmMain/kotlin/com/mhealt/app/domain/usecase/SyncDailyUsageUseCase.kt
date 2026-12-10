@@ -5,7 +5,7 @@ import com.mhealt.app.domain.repository.DailyUsageRepository
 import com.mhealt.app.domain.repository.DailyUsageSource
 
 /**
- * Guarda en Firestore el resumen de los últimos días ya terminados
+ * Guarda en la base de datos local el resumen de los últimos días ya terminados
  * (desde ayer hacia atrás) que todavía no estén guardados.
  * - Solo días completos: el día de hoy aún no termina.
  * - Un día ya guardado no se vuelve a escribir, así Android no puede
@@ -20,7 +20,7 @@ class SyncDailyUsageUseCase(
     private val dailyUsageSource: DailyUsageSource
 ) {
     /**
-     * Guarda en Firestore los resúmenes de días recientes que todavía no estén guardados.
+     * Guarda en la base de datos local los resúmenes de días recientes que todavía no estén guardados.
      *
      * Revisa los últimos [DAYS_TO_SYNC] días terminados. No hace nada si no hay sesión.
      *

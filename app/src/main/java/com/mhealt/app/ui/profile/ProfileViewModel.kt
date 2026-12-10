@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Datos del Perfil que vienen de Firestore.
+ * Datos del Perfil que vienen de la base de datos local.
  *
  * @property isLoaded `true` cuando ya se leyeron los datos al menos una vez.
  * @property petName nombre del erizo.
@@ -37,7 +37,7 @@ import kotlin.coroutines.cancellation.CancellationException
  * @property savingPetName `true` mientras se guarda el nombre.
  * @property message mensaje corto para mostrar una vez, o `null`.
  * @property isWithdrawing `true` mientras se registra la baja de la cuenta (desde 0.12.0).
- * @property withdrawDone `true` cuando la baja quedó registrada en Firestore; la pantalla
+ * @property withdrawDone `true` cuando la baja quedó registrada en la base de datos local; la pantalla
  *   cierra la sesión al verlo (desde 0.12.0).
  * @since 0.10.0
  */
@@ -55,7 +55,7 @@ data class ProfileExtrasState(
 )
 
 /**
- * Datos del Perfil que vienen de Firestore:
+ * Datos del Perfil que vienen de la base de datos local:
  * nombre del erizo (y si ya se puede cambiar) y estado del NMP-Q con los datos generales.
  *
  * @since 0.10.0
@@ -144,7 +144,7 @@ class ProfileViewModel : ViewModel() {
                     )
                     PetNameResult.Error -> it.copy(
                         savingPetName = false,
-                        message = "No se pudo guardar el nombre. Revisa tu conexión."
+                        message = "No se pudo guardar el nombre. Inténtalo de nuevo."
                     )
                 }
             }
@@ -152,7 +152,7 @@ class ProfileViewModel : ViewModel() {
     }
 
     /**
-     * Da de baja al usuario: borra sus datos en Firestore o solo marca la baja.
+     * Da de baja al usuario: borra sus datos en la base de datos local o solo marca la baja.
      * Si sale bien deja [ProfileExtrasState.withdrawDone] en `true`; si falla muestra un mensaje.
      *
      * @param deleteData `true` para borrar todos la analítica de uso.
@@ -172,7 +172,7 @@ class ProfileViewModel : ViewModel() {
                 } else {
                     it.copy(
                         isWithdrawing = false,
-                        message = "No pudimos completar la baja. Revisa tu conexión."
+                        message = "No pudimos completar la baja. Inténtalo de nuevo."
                     )
                 }
             }

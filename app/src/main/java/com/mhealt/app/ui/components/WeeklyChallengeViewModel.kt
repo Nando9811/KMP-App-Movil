@@ -111,9 +111,9 @@ class WeeklyChallengeViewModel(application: Application) : AndroidViewModel(appl
     }
 
     /**
-     * *Aceptar*: pide el límite propuesto como límite diario y registra la decisión en Firestore.
+     * *Aceptar*: pide el límite propuesto como límite diario y registra la decisión en la base de datos local.
      *
-     * El límite nuevo empieza a regir mañana (desde la 0.13.0). Desde la 0.13.0 primero se guarda la decisión en Firestore y solo si se guardó se pide el cambio en el celular; si falla, no cambia nada y la propuesta sigue pendiente.
+     * El límite nuevo empieza a regir mañana (desde la 0.13.0). Desde la 0.13.0 primero se guarda la decisión en la base de datos local y solo si se guardó se pide el cambio en el celular; si falla, no cambia nada y la propuesta sigue pendiente.
      */
     fun acceptProposal() {
         val proposal = _uiState.value.pendingProposal ?: return
@@ -166,7 +166,7 @@ class WeeklyChallengeViewModel(application: Application) : AndroidViewModel(appl
                 _uiState.update {
                     it.copy(
                         savingDecision = false,
-                        message = "No se pudo guardar tu decisión. Revisa tu conexión."
+                        message = "No se pudo guardar tu decisión. Inténtalo de nuevo."
                     )
                 }
             }

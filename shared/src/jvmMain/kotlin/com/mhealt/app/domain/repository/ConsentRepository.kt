@@ -11,7 +11,7 @@ interface ConsentRepository {
     /**
      * Guarda la aceptación del consentimiento.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param version versión del texto aceptado.
      * @param acceptedAt fecha de aceptación en milisegundos.
      * @throws Exception si no se pudo guardar.
@@ -21,7 +21,7 @@ interface ConsentRepository {
     /**
      * Registra que el usuario se dio de baja y conserva sus datos.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @throws Exception si no se pudo guardar.
      */
     suspend fun saveWithdrawal(uid: String)
@@ -29,7 +29,7 @@ interface ConsentRepository {
     /**
      * Borra todos la analítica de uso del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @throws Exception si no se pudo borrar todo.
      */
     suspend fun deleteAllData(uid: String)

@@ -95,7 +95,7 @@ fun SummaryTab(
 
         when {
             uiState.isLoading -> InfoText("Cargando tu resumen…")
-            uiState.loadError -> InfoText("No pude cargar tu resumen. Revisa tu conexión.")
+            uiState.loadError -> InfoText("No pude cargar tu resumen. Inténtalo de nuevo.")
             uiState.mode == SummaryMode.DAY -> DaySummary(uiState)
             else -> WeekSummary(uiState)
         }

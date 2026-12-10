@@ -2,9 +2,9 @@
 package com.mhealt.app.domain.model
 
 /**
- * Usuario con sesión iniciada en Firebase Authentication mediante Google.
+ * Usuario con sesión iniciada mediante Google.
  *
- * @property uid Identificador único asignado por Firebase; es la clave de todos sus datos en Firestore.
+ * @property uid Identificador único asignado por la base de datos local; es la clave de todos sus datos en la base de datos local.
  * @property name Nombre de la cuenta de Google, si lo tiene.
  * @property email Correo de la cuenta de Google, si lo tiene.
  * @property photoUrl URL de la foto de perfil de Google, si la tiene.

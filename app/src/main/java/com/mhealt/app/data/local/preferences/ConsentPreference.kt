@@ -6,7 +6,7 @@ import android.content.Context
  * Guarda en el celular la aceptación del consentimiento (términos y privacidad).
  *
  * Se acepta antes de iniciar sesión, así que primero se guarda aquí; al entrar
- * a la app se sube a Firestore y se anota para qué usuario ya se subió.
+ * a la app se sube a la base de datos local y se anota para qué usuario ya se subió.
  *
  * @since 0.12.0
  */
@@ -32,7 +32,7 @@ object ConsentPreference {
 
     /**
      * Guarda la aceptación con la hora actual. Borra la marca de subida para
-     * que la nueva aceptación se suba a Firestore.
+     * que la nueva aceptación se suba a la base de datos local.
      *
      * @param context contexto de la app.
      * @param version versión del texto aceptado.
@@ -62,19 +62,19 @@ object ConsentPreference {
         getPreferences(context).getLong(KEY_ACCEPTED_AT, 0L).takeIf { it > 0L }
 
     /**
-     * Indica si la aceptación ya se subió a Firestore para este usuario.
+     * Indica si la aceptación ya se subió a la base de datos local para este usuario.
      *
      * @param context contexto de la app.
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     fun isSyncedFor(context: Context, uid: String): Boolean =
         getPreferences(context).getString(KEY_SYNCED_UID, null) == uid
 
     /**
-     * Anota que la aceptación ya se subió a Firestore para este usuario.
+     * Anota que la aceptación ya se subió a la base de datos local para este usuario.
      *
      * @param context contexto de la app.
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     fun markSynced(context: Context, uid: String) {
         getPreferences(context).edit().putString(KEY_SYNCED_UID, uid).apply()

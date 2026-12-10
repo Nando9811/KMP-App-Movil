@@ -9,7 +9,7 @@ import com.mhealt.app.data.device.DeviceDailyUsageSource
 import com.mhealt.app.data.local.preferences.AccountPreferences
 import com.mhealt.app.data.local.preferences.GoalPreference
 import com.mhealt.app.data.local.study.StudyLog
-import com.mhealt.app.data.remote.firebase.FirestoreStudyDataSource
+import com.mhealt.app.data.local.db.LocalStudyDataSource
 import com.mhealt.app.data.repository.AuthRepositoryImpl
 import com.mhealt.app.data.repository.DailyUsageRepositoryImpl
 import com.mhealt.app.domain.usecase.SyncDailyUsageUseCase
@@ -64,7 +64,7 @@ class StudySyncWorker(
                 .distinct()
                 .sorted()
 
-            val source = FirestoreStudyDataSource()
+            val source = LocalStudyDataSource()
             for (date in dates) {
                 source.saveDay(uid, date.toString(), buildDay(context, date, today))
                 if (date < today) {
@@ -126,7 +126,7 @@ class StudySyncWorker(
     }
 }
 
-/** Convierte un objeto JSON en un mapa que Firestore puede guardar. */
+/** Convierte un objeto JSON en un mapa que la base de datos local puede guardar. */
 private fun JSONObject.toMap(): Map<String, Any?> =
     keys().asSequence().associateWith { key -> get(key).toFirestoreValue() }
 

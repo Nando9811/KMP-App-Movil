@@ -126,7 +126,7 @@ data class ProfileSummary(
  * Pantalla de Perfil, basada en el prototipo Equilibria v8.
  * Reúne la cuenta de Google, los datos personales (del NMP-Q inicial), la mascota,
  * la configuración, la evaluación NMP-Q, los permisos y el cierre de sesión.
- * No conoce Firebase ni las preferencias: recibe un resumen ya calculado
+ * No conoce la base de datos local ni las preferencias: recibe un resumen ya calculado
  * y avisa de cada acción mediante callbacks. Nunca muestra puntajes del NMP-Q.
  *
  * @since 0.6.0
@@ -199,7 +199,7 @@ fun ProfileScreen(
                 Text(text = summary.email, fontSize = 13.sp, color = Muted)
             }
             Spacer(modifier = Modifier.height(6.dp))
-            Pill(text = "Cuenta de Google", background = BlueLight, color = Blue)
+            Pill(text = "Cuenta de prueba", background = BlueLight, color = Blue)
         }
 
         // MI CUENTA
@@ -353,7 +353,7 @@ fun ProfileScreen(
             title = { Text(text = "¿Cerrar sesión?") },
             text = {
                 Text(
-                    text = "Tendrás que volver a ingresar con Google para usar " +
+                    text = "Tendrás que volver a entrar con la cuenta de prueba para usar " +
                             "Equilibria. Tu progreso se conserva."
                 )
             },

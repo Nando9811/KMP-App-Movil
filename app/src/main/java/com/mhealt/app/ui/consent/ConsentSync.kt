@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Sube a Firestore la aceptación del consentimiento guardada en el celular.
+ * Sube a la base de datos local la aceptación del consentimiento guardada en el celular.
  *
  * El consentimiento se acepta antes de iniciar sesión, así que se sube al
  * entrar a la app. Si falla (por ejemplo, sin internet), se intenta de nuevo

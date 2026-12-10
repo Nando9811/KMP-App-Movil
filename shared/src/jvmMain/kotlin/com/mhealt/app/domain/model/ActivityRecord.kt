@@ -28,7 +28,7 @@ data class ActivityRecord(
     /** Puntos que realmente se sumaron (pueden ser 0 por el tope diario). */
     val pointsAwarded: Int,
     /**
-     * Momento del registro en milisegundos; null mientras Firestore asigna la hora del servidor.
+     * Momento del registro en milisegundos; null mientras la base de datos local asigna la hora del servidor.
      */
     val completedAt: Long?
 ) {

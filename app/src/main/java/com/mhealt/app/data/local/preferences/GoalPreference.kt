@@ -91,7 +91,7 @@ class GoalPreference(context: Context) {
      *
      * Hoy se sigue evaluando con el límite actual. Si el valor es igual al
      * límite de hoy, se borra cualquier cambio pendiente. Solo se guarda en
-     * el celular: no se envía a Firestore.
+     * el celular: no se envía a la base de datos local.
      *
      * @param minutes límite entre [MIN_GOAL_MINUTES] y [MAX_GOAL_MINUTES].
      * @param today día actual (se puede cambiar en pruebas).

@@ -1,10 +1,6 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
 import com.mhealt.app.domain.model.nmpq.LimitSuggestion
-import kotlinx.coroutines.tasks.await
 
 /**
  * Guarda la sugerencia de límite diario en el perfil del usuario.
@@ -14,8 +10,8 @@ import kotlinx.coroutines.tasks.await
  *
  * @since 0.10.0
  */
-class FirestoreLimitSuggestionDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalLimitSuggestionDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     /**
@@ -23,7 +19,7 @@ class FirestoreLimitSuggestionDataSource(
      *
      * Usa `merge`, así que no borra el resto del perfil. Si ya había una sugerencia, se reemplaza.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param suggestion límite sugerido y línea base usada.
      * @param chosenMinutes límite que quedó configurado, en minutos.
      * @param accepted `true` si aceptó la sugerencia sin cambiarla.

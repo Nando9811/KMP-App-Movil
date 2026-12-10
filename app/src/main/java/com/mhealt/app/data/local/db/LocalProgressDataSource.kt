@@ -1,18 +1,13 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
 import com.mhealt.app.domain.model.ActivityDifficulty
 import com.mhealt.app.domain.model.ActivityTask
 import com.mhealt.app.domain.model.DailyProgress
 import com.mhealt.app.domain.model.PersonalTaskResult
 import com.mhealt.app.domain.model.TaskCompletionResult
-import kotlinx.coroutines.tasks.await
 
 /**
- * Guarda en Firestore las actividades completadas y los puntos.
+ * Guarda en la base de datos local las actividades completadas y los puntos.
  * Estructura:
  *   users/{uid}                                  -> totalPoints
  *   users/{uid}/dailyProgress/{yyyy-MM-dd}       -> date, points, completedTaskIds, pauses,
@@ -27,8 +22,8 @@ import kotlinx.coroutines.tasks.await
  *
  * @since 0.8.0
  */
-class FirestoreProgressDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalProgressDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun userRef(uid: String) = firestore.collection(USERS).document(uid)
@@ -40,7 +35,7 @@ class FirestoreProgressDataSource(
     /**
      * Lee `totalPoints` de `users/{uid}`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return los puntos, o 0 si el campo no existe.
      */
     suspend fun getTotalPoints(uid: String): Int {
@@ -51,7 +46,7 @@ class FirestoreProgressDataSource(
     /**
      * Lee el progreso de un día.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @return el progreso, o uno vacío si ese día no tiene documento.
      */
@@ -76,7 +71,7 @@ class FirestoreProgressDataSource(
      *
      * El ID de la actividad es `{fecha}_task_{id}`: si ya existe, no se suma nada. Los puntos nunca pasan de [DailyProgress.MAX_DAILY_POINTS] en el día; lo que sobra se pierde. Todo se guarda en una transacción: la actividad, el progreso del día y `totalPoints` del perfil, o nada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @param task tarea completada.
      * @return puntos sumados y si se llegó al tope, o `AlreadyDone` si ya estaba registrada.
@@ -137,7 +132,7 @@ class FirestoreProgressDataSource(
      *
      * Cada pausa crea `{fecha}_pause_{pauseId}`. Si ese documento ya existe (por ejemplo, porque se reintentó tras un corte de conexión), no se vuelve a contar y se devuelve [TaskCompletionResult.AlreadyDone] (0.13.0). Solo las primeras [DailyProgress.MAX_PAID_PAUSES] del día dan puntos; las demás se guardan con 0. Los puntos nunca pasan de [DailyProgress.MAX_DAILY_POINTS] en el día; lo que sobra se pierde. Todo se guarda en una transacción: la actividad, el progreso del día y `totalPoints` del perfil, o nada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @param durationMinutes duración de la pausa, en minutos.
      * @param pauseId identificador único de la pausa.
@@ -209,7 +204,7 @@ class FirestoreProgressDataSource(
     /**
      * Guarda la lista de tareas del día después de un cambio y marca la posición como cambiada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @param taskIds IDs de las tareas del día ya con el cambio.
      * @param slot posición que se cambió.
@@ -232,7 +227,7 @@ class FirestoreProgressDataSource(
      *
      * Cada tarea crea `{fecha}_personal_{n}`; se permiten [DailyProgress.MAX_PERSONAL_TASKS] al día. Los puntos nunca pasan de [DailyProgress.MAX_DAILY_POINTS] en el día; lo que sobra se pierde. Todo se guarda en una transacción: la actividad, el progreso del día y `totalPoints` del perfil, o nada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @param title nombre ya limpio de la tarea.
      * @param difficulty dificultad elegida; define los puntos.
@@ -304,7 +299,7 @@ class FirestoreProgressDataSource(
      *
      * Crea `{fecha}_breathing_{sessionId}` y suma [DailyProgress.BREATHING_POINTS] solo si es la primera del día (campo `breathings` del progreso). Los puntos nunca pasan de [DailyProgress.MAX_DAILY_POINTS] en el día. Todo se guarda en una transacción.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param sessionId identificador único del ejercicio, creado al empezarlo.
      * @return puntos sumados, o [TaskCompletionResult.AlreadyDone] si ese ejercicio ya estaba guardado.
@@ -367,7 +362,7 @@ class FirestoreProgressDataSource(
      *
      * Crea `{fecha}_limit` y marca `limitMet` en el progreso del día; si ya existía, no suma nada. Los puntos nunca pasan de [DailyProgress.MAX_DAILY_POINTS] en el día; lo que sobra se pierde. Todo se guarda en una transacción: la actividad, el progreso del día y `totalPoints` del perfil, o nada.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`; es el ID del documento en `dailyProgress`.
      * @param limitMinutes límite de ese día, en minutos.
      * @param usageMinutes uso real de ese día, en minutos.
@@ -427,13 +422,13 @@ class FirestoreProgressDataSource(
         }.await()
     }
 
-    // Lee un arreglo de números de Firestore (llegan como Long) y lo convierte a Int.
+    // Lee un arreglo de números de la base de datos local (llegan como Long) y lo convierte a Int.
     private fun DocumentSnapshot.intList(field: String): List<Int> =
         (get(field) as? List<*>)
             ?.mapNotNull { (it as? Number)?.toInt() }
             ?: emptyList()
 
-    // Lee un arreglo de textos de Firestore.
+    // Lee un arreglo de textos de la base de datos local.
     private fun DocumentSnapshot.stringList(field: String): List<String> =
         (get(field) as? List<*>)
             ?.mapNotNull { it as? String }

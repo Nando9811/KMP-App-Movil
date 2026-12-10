@@ -6,10 +6,10 @@ import com.mhealt.app.domain.model.ProfileSetup
 /**
  * Copia en el celular de los datos iniciales de cada cuenta.
  *
- * Sirve para no consultar Firestore cada vez que se abre la app y para
+ * Sirve para no consultar la base de datos local cada vez que se abre la app y para
  * que el NMP-Q inicial tome la edad y el programa sin volver a pedirlos.
  * Las claves llevan el UID, así cada cuenta del celular tiene los suyos.
- * La fuente de verdad sigue siendo `users/{uid}` en Firestore.
+ * La fuente de verdad sigue siendo `users/{uid}` en la base de datos local.
  *
  * @since 0.13.0
  */

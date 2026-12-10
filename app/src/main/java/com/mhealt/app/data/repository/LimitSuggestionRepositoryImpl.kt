@@ -1,16 +1,16 @@
 package com.mhealt.app.data.repository
 
-import com.mhealt.app.data.remote.firebase.FirestoreLimitSuggestionDataSource
+import com.mhealt.app.data.local.db.LocalLimitSuggestionDataSource
 import com.mhealt.app.domain.model.nmpq.LimitSuggestion
 import com.mhealt.app.domain.repository.LimitSuggestionRepository
 
 /**
- * Implementa el repositorio de la sugerencia de límite usando Firestore.
+ * Implementa el repositorio de la sugerencia de límite usando la base de datos local.
  *
  * @since 0.10.0
  */
 class LimitSuggestionRepositoryImpl(
-    private val dataSource: FirestoreLimitSuggestionDataSource = FirestoreLimitSuggestionDataSource()
+    private val dataSource: LocalLimitSuggestionDataSource = LocalLimitSuggestionDataSource()
 ) : LimitSuggestionRepository {
 
     override suspend fun save(

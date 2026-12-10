@@ -15,7 +15,7 @@ class RegisterBreathingUseCase(
     /**
      * Registra el ejercicio terminado.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param date día en formato `yyyy-MM-dd`.
      * @param sessionId identificador único del ejercicio, creado al empezarlo.
      * @return puntos sumados, o el motivo por el que no se sumaron.

@@ -16,7 +16,7 @@ class GetStreakUseCase(
     /**
      * Calcula la racha actual y la mejor racha del usuario.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend operator fun invoke(uid: String): StreakInfo {
         val records = badgeRepository.getActivityRecords(uid)

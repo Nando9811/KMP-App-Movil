@@ -89,7 +89,7 @@ fun ProgressScreen(
 
             if (uiState.loadError && selectedTab != TAB_SUMMARY) {
                 Text(
-                    text = "No pude cargar tu progreso. Revisa tu conexión.",
+                    text = "No pude cargar tu progreso. Inténtalo de nuevo.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)

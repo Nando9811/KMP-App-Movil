@@ -3,6 +3,12 @@
 Guía para generar el APK o el AAB firmados y publicar la app en Google Play.
 Lo que va entre `< >` lo tiene que completar el equipo.
 
+> **Versión de prueba:** la app actual no usa Firebase ni el inicio de sesión
+> con Google, así que no hace falta `google-services.json` ni registrar huellas
+> SHA-1. Para compartirla basta con el APK (secciones 1 a 4). Las secciones de
+> Google Play (6 a 8) quedan como referencia para una versión conectada; antes
+> de publicar habría que revisar la tabla de seguridad de los datos.
+
 ## 1. Crear la llave de firma (una sola vez)
 
 La llave identifica a la app. **Si se pierde, no se puede actualizar la app**
@@ -56,22 +62,16 @@ Comprobar la firma de un APK:
 Para instalar el APK, el usuario debe permitir "Instalar apps desconocidas"
 para el navegador o el gestor de archivos con el que lo abra.
 
-## 5. Firebase: huellas SHA-1 (si no, falla el inicio de sesión con Google)
+## 5. Firebase (no aplica en la versión de prueba)
 
-El inicio de sesión con Google solo funciona si la huella SHA-1 de la llave que
-firmó la app está registrada en Firebase → Configuración del proyecto → Tus apps →
-`com.mhealt.app` → *Agregar huella digital*. Hay que registrar **todas** las que se usen:
+La versión de prueba no se conecta a Firebase. Si más adelante se vuelve a
+conectar (ver el README de `data`), hay que registrar en Firebase la huella
+SHA-1 de cada llave que firme la app (depuración, publicación y firma de apps
+de Google Play) para que funcione el inicio de sesión con Google:
 
-| Llave | Cómo obtener la SHA-1 |
-|---|---|
-| Depuración (Android Studio) | `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android` |
-| Llave de publicación (APK a mano) | `keytool -list -v -keystore equilibria-release.jks -alias equilibria` |
-| Firma de apps de Google Play | Play Console → Prueba y lanzamiento → Configuración → **Integridad de la app** → *Certificado de la clave de firma de apps* |
-
-Con Google Play, la app que llega a los celulares la firma **Google** (firma de
-apps de Play), no tu llave: sin esa SHA-1 en Firebase, el inicio de sesión falla
-solo en la versión de Play. Después de agregar huellas, descarga de nuevo
-`google-services.json` y reemplaza `app/google-services.json`.
+```bash
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android
+```
 
 ## 6. Google Play Console
 
@@ -161,8 +161,7 @@ identificadores publicitarios ni información financiera.
 
 - [ ] `versionCode` y `versionName` subidos y cambios anotados en los README.
 - [ ] `sh ./gradlew :app:lintDebug` sin errores.
-- [ ] Release probado en un celular real: inicio de sesión con Google, consentimiento,
-      permisos, avisos, tareas y subida de datos.
-- [ ] SHA-1 de depuración, publicación y Play registradas en Firebase.
+- [ ] Release probado en un celular real: cuenta de prueba, consentimiento,
+      permisos, avisos, tareas y datos guardados tras cerrar la app.
 - [ ] Reglas de Firestore publicadas.
 - [ ] Política de privacidad publicada y enlazada en Play Console.

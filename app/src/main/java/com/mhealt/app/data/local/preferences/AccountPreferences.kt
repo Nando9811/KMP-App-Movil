@@ -3,7 +3,7 @@ package com.mhealt.app.data.local.preferences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.google.firebase.auth.FirebaseAuth
+import com.mhealt.app.data.local.db.LocalSession
 
 /**
  * Preferencias guardadas por cuenta.
@@ -47,7 +47,7 @@ object AccountPreferences {
 
     /** Cuenta con sesión iniciada, o `null`. */
     fun currentUid(): String? =
-        runCatching { FirebaseAuth.getInstance().currentUser?.uid }.getOrNull()
+        LocalSession.currentUser()?.uid
 
     // La primera cuenta que abre la app tras actualizar hereda la configuración anterior.
     private fun claimLegacyIfFirst(

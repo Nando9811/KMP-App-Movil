@@ -1,13 +1,9 @@
-package com.mhealt.app.data.remote.firebase
+package com.mhealt.app.data.local.db
 
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
 import com.mhealt.app.domain.model.WeeklyChallengeResult
-import kotlinx.coroutines.tasks.await
 
 /**
- * Guarda y lee los retos semanales en Firestore.
+ * Guarda y lee los retos semanales en la base de datos local.
  * Estructura: users/{uid}/weeklyChallenges/{yyyy-Www} ->
  *   weekStart, daysMet, requiredDays, availableDays, passed, limitMinutes,
  *   proposedLimitMinutes, accepted, chosenMinutes, evaluatedAt, decidedAt
@@ -15,8 +11,8 @@ import kotlinx.coroutines.tasks.await
  *
  * @since 0.11.0
  */
-class FirestoreWeeklyChallengeDataSource(
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+class LocalWeeklyChallengeDataSource(
+    private val firestore: LocalFirestore = LocalFirestore.getInstance()
 ) {
 
     private fun userRef(uid: String) = firestore.collection(USERS).document(uid)
@@ -27,7 +23,7 @@ class FirestoreWeeklyChallengeDataSource(
      *
      * Se ignoran documentos sin `weekStart`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getAll(uid: String): List<WeeklyChallengeResult> =
         challenges(uid).get().await().documents.mapNotNull { it.toResult() }
@@ -37,7 +33,7 @@ class FirestoreWeeklyChallengeDataSource(
      *
      * El ID del documento es el de la semana, y la decisión (`accepted`) queda en `null` hasta que el usuario responda.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param result resultado de la semana.
      * @return `false` si la semana ya estaba evaluada.
      */
@@ -68,7 +64,7 @@ class FirestoreWeeklyChallengeDataSource(
     /**
      * Guarda la respuesta del usuario a la propuesta de nuevo límite.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param weekId ID de la semana.
      * @param accepted `true` si aceptó bajar el límite.
      * @param chosenMinutes límite que quedó configurado, en minutos.
@@ -87,7 +83,7 @@ class FirestoreWeeklyChallengeDataSource(
     /**
      * Lee `limitSuggestion.baselineMinutes` de `users/{uid}`, guardado después del NMP-Q inicial.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @return minutos diarios de la línea base, o `null` si no hay sugerencia.
      */
     suspend fun getBaselineMinutes(uid: String): Int? {

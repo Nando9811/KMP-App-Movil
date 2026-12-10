@@ -3,7 +3,13 @@
 Aplicación Android de bienestar digital para la autorregulación del uso del
 smartphone (el proyecto y el paquete del código se llaman MHealt). Mide el uso real del celular, permite fijar un límite diario,
 propone intervenciones saludables y motiva con una mascota virtual (un erizo),
-puntos, insignias, racha y reto semanal. Incluye el Cuestionario de Nomofobia
+puntos, insignias, racha y reto semanal.
+
+> **Versión de prueba:** no se conecta a Firebase ni a ningún servidor y no usa
+> el inicio de sesión con Google. Hay una única *cuenta de prueba* y todos los
+> datos se guardan en el celular, en `files/equilibria-db.json` (ver
+> [`data/local/db`](app/src/main/java/com/mhealt/app/data/local/db/)).
+> Desinstalar la app borra todo. Incluye el Cuestionario de Nomofobia
 (NMP-Q) al empezar y a los 14 días.
 
 El proyecto usa **Kotlin Multiplatform**: la lógica está en el módulo `shared`
@@ -14,20 +20,20 @@ Ver [`KMP.md`](KMP.md).
 
 | | |
 |---|---|
-| **Versión actual** | `0.14.0` en Android; el instalador de escritorio usa `1.0.0` (`packageVersion` en `desktopApp/build.gradle.kts`) |
+| **Versión actual** | `0.15.0` en Android (versión de prueba, sin Firebase); el instalador de escritorio usa `1.0.0` (`packageVersion` en `desktopApp/build.gradle.kts`) |
 | **Repositorio** | [github.com/Nando9811/KMP-App-Movil](https://github.com/Nando9811/KMP-App-Movil), rama `main` |
 | **Nombre visible** | Equilibria (ícono: erizo blanco de perfil sobre fondo `#1E1B2E`) |
 | **Paquete** | `com.mhealt.app` |
 | **Android** | 8.0 o superior (API 26), dirigida a Android 16 (API 36) |
 
-> `versionName = "0.14.0"` y `versionCode = 4` en `app/build.gradle.kts`.
+> `versionName = "0.15.0"` y `versionCode = 5` en `app/build.gradle.kts`.
 
 ## Funcionalidades
 
 | Sección | Qué hace |
 |---|---|
-| Términos y privacidad | Resumen con casillas y documento completo antes de entrar; registro de la aceptación en Firestore; darse de baja desde Perfil, con opción de borrar los datos. |
-| Acceso y perfil | Crear cuenta e iniciar sesión con Google; perfil con datos de Google y nombre del erizo. |
+| Términos y privacidad | Resumen con casillas y documento completo antes de entrar; registro de la aceptación en el celular; darse de baja desde Perfil, con opción de borrar los datos. |
+| Acceso y perfil | Crear la cuenta de prueba y entrar con ella (sin Google ni contraseña); perfil y nombre del erizo. |
 | Datos iniciales | Después del primer inicio de sesión: nombre, edad (18 a 26), qué estudia, límite diario y sonido de los avisos. Se pueden cambiar desde Perfil (salvo el límite, que se cambia en Objetivos). |
 | Monitoreo | Tiempo de pantalla, encendidos de pantalla, apps más usadas y uso por franja del día, con historial de 7 días. |
 | Límite diario | Límite de uso con avisos a 1 hora, a 30 minutos y al alcanzarlo. Un cambio de límite empieza a regir al día siguiente (para no hacer trampa con el día en curso); solo el primero rige de inmediato. |
@@ -40,14 +46,14 @@ Ver [`KMP.md`](KMP.md).
 | Tienda | Gorros, gafas, prendas y fondos para la mascota, comprados con puntos; gastar no baja el nivel. |
 | NMP-Q | Cuestionario inicial obligatorio y final a los 14 días, con límite diario sugerido (si se acepta, rige desde el día siguiente). La edad y el programa se toman de los datos iniciales. |
 | Reto semanal | Cumplir el límite 5 de 7 días; si se supera, propone bajar el límite un 5 %. |
-| Respaldo de datos | Resumen diario de uso guardado en Firestore (solo totales). |
+| Datos locales | Todo se guarda en una base de datos local del celular (archivo JSON) con la misma estructura de documentos que usaba Firestore. |
 
 ## Tecnologías
 
 - **Kotlin** y **Jetpack Compose** con Material 3
 - Arquitectura **MVVM** con capas `ui` → `domain` → `data`
-- **Firebase Authentication** (Google) y **Cloud Firestore**
-- **Credential Manager** para el inicio de sesión con Google
+- Base de datos local en JSON (`LocalFirestore`), con la misma forma de uso
+  que Cloud Firestore para poder volver a conectarlo más adelante
 - **WorkManager** para tareas en segundo plano
 - **SplashScreen** de AndroidX para la pantalla de inicio
 - **UsageStatsManager** de Android para medir el uso
@@ -57,15 +63,13 @@ Ver [`KMP.md`](KMP.md).
 
 1. Clona el repositorio:
    `git clone https://github.com/Nando9811/KMP-App-Movil.git`
-2. Pide al equipo el archivo **`google-services.json`** del proyecto de
-   Firebase (o descárgalo en *Consola de Firebase → Configuración del proyecto →
-   Tus apps → Android*) y colócalo en `app/google-services.json`.
-   **No lo subas al repositorio**: está en `.gitignore`.
-3. Abre la carpeta del proyecto en Android Studio y espera la sincronización de
+2. Abre la carpeta del proyecto en Android Studio y espera la sincronización de
    Gradle. Usa el JDK que trae Android Studio.
-4. Ejecuta la app en un emulador o celular con Android 8.0 o superior.
-5. En el celular, activa el **acceso a datos de uso** para Equilibria
+3. Ejecuta la app en un emulador o celular con Android 8.0 o superior.
+4. En el celular, activa el **acceso a datos de uso** para Equilibria
    (*Ajustes → Acceso a datos de uso*). Sin ese permiso no hay monitoreo.
+5. En la bienvenida toca **Crear cuenta → Crear cuenta de prueba**. Las
+   siguientes veces usa **Iniciar sesión → Entrar con la cuenta de prueba**.
 
 Desde la terminal, en Linux o macOS:
 
@@ -104,9 +108,9 @@ La versión de escritorio se abre con `./gradlew :desktopApp:run`.
 - La carpeta `ejecutables/` sirve para reunir los archivos generados y está en
   `.gitignore`: los ejecutables no se suben al repositorio.
 
-Para generar el APK o el AAB firmados y publicar en Google Play, ver
-[`docs/publicacion/PUBLICACION.md`](docs/publicacion/PUBLICACION.md) (llave de firma,
-huellas SHA-1 en Firebase, Play Console y seguridad de los datos). La política de
+Para generar el APK o el AAB firmados, ver
+[`docs/publicacion/PUBLICACION.md`](docs/publicacion/PUBLICACION.md) (llave de firma
+y, si más adelante se publica en Google Play, Play Console y seguridad de los datos). La política de
 privacidad está en [`docs/publicacion/POLITICA_PRIVACIDAD.md`](docs/publicacion/POLITICA_PRIVACIDAD.md).
 
 ## Permisos
@@ -128,11 +132,11 @@ encajan las capas.
 
 | Carpeta | Contenido |
 |---|---|
-| [`data/`](app/src/main/java/com/mhealt/app/data/README.md) | Firebase, Google, configuración guardada en el celular (`local/preferences/`) y resumen diario de uso (`device/`). Modelo de datos de Firestore. |
+| [`data/`](app/src/main/java/com/mhealt/app/data/README.md) | Base de datos local (`local/db/`), configuración guardada en el celular (`local/preferences/`) y resumen diario de uso (`device/`). Modelo de datos. |
 | [`domain/`](app/src/main/java/com/mhealt/app/domain/README.md) | Modelos, contratos y casos de uso. Reglas de puntos, racha, insignias, reto y NMP-Q. |
 | [`monitoring/`](app/src/main/java/com/mhealt/app/monitoring/README.md) | Cálculo del uso del celular con las estadísticas de Android. |
 | [`notifications/`](app/src/main/java/com/mhealt/app/notifications/README.md) | Avisos de límite, recordatorios y descanso visual. |
-| [`sync/`](app/src/main/java/com/mhealt/app/sync/README.md) | Respaldo del uso diario en Firestore. |
+| [`sync/`](app/src/main/java/com/mhealt/app/sync/README.md) | Guarda en la base local el uso de cada día terminado y la analítica de uso. |
 | [`ui/`](app/src/main/java/com/mhealt/app/ui/README.md) | Una carpeta por sección de la app (pantallas y ViewModel juntos), componentes compartidos y navegación. |
 | `MainActivity.kt` | Punto de entrada: crea los canales de notificación, programa los trabajos en segundo plano y abre la navegación. |
 
@@ -200,10 +204,10 @@ en la tabla de versiones del README de cada carpeta.
 
 ## Seguridad y datos
 
-- No subas `google-services.json`, `local.properties`, archivos `.jks` o
+- No subas `local.properties`, archivos `.jks` o
   `.keystore`, tokens ni contraseñas.
-- El resumen de uso que se guarda en Firestore contiene solo totales; los
-  nombres de otras aplicaciones nunca salen del celular.
+- La versión de prueba no envía nada por internet: todos los datos quedan en
+  el celular. El resumen de uso guarda solo totales, sin nombres de apps.
 - Las respuestas del NMP-Q se guardan una sola vez y el usuario no ve su
   nivel.
 - Nadie entra a la app sin aceptar los términos y la privacidad vigentes

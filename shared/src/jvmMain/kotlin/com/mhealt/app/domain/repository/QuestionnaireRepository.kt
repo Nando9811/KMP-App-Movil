@@ -15,14 +15,14 @@ interface QuestionnaireRepository {
     /**
      * Estado del NMP-Q: qué cuestionarios respondió y cuándo.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      */
     suspend fun getStatus(uid: String): QuestionnaireStatus
 
     /**
      * Guarda un cuestionario solo si no existía.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param type cuestionario inicial o final.
      * @param answers 20 respuestas de 1 a 7, en orden.
      * @param score puntuación calculada con esas respuestas.

@@ -142,7 +142,7 @@ fun DailyTasksCard(
 
             if (showError) {
                 Text(
-                    text = "No pude cargar tus puntos. Revisa tu conexión.",
+                    text = "No pude cargar tus puntos. Inténtalo de nuevo.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )

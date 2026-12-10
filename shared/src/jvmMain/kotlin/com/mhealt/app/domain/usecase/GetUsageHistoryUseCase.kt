@@ -10,7 +10,7 @@ import java.time.LocalDate
 /**
  * Arma los datos de los últimos días para el Resumen.
  * - Hoy: uso tomado del celular (el día aún no termina).
- * - Días anteriores: dailyUsage de Firestore; si falta, se toma del celular.
+ * - Días anteriores: dailyUsage de la base de datos local; si falta, se toma del celular.
  * - Actividades y puntos: de users/{uid}/activities.
  * Devuelve los días del más antiguo al más reciente (hoy al final).
  *
@@ -25,9 +25,9 @@ class GetUsageHistoryUseCase(
     /**
      * Uso, actividades y puntos de cada día de los últimos [days] días.
      *
-     * Para hoy se prefiere el dato del celular; para los días cerrados, el de Firestore. Si un día no tiene datos de uso, sus minutos y encendidos quedan en `null`.
+     * Para hoy se prefiere el dato del celular; para los días cerrados, el de la base de datos local. Si un día no tiene datos de uso, sus minutos y encendidos quedan en `null`.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param days cantidad de días, terminando hoy.
      * @return un [com.mhealt.app.domain.model.DayStats] por día, del más antiguo a hoy.
      */
@@ -35,7 +35,7 @@ class GetUsageHistoryUseCase(
         val today = LocalDate.now()
         val firstDay = today.minusDays((days - 1).toLong())
 
-        // Uso guardado en Firestore.
+        // Uso guardado en la base de datos local.
         val stored = dailyUsageRepository
             .getSummaries(uid, firstDay.toString(), today.toString())
             .associateBy { it.date }
@@ -59,7 +59,7 @@ class GetUsageHistoryUseCase(
             val date = firstDay.plusDays(index.toLong())
             val key = date.toString()
 
-            // Hoy manda el celular; los días cerrados, Firestore.
+            // Hoy manda el celular; los días cerrados, la base de datos local.
             val usage = if (date == today) fromDevice[key] ?: stored[key]
             else stored[key] ?: fromDevice[key]
 

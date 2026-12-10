@@ -30,7 +30,7 @@ class SubmitQuestionnaireUseCase(
      *
      * Al guardar el cuestionario final también desbloquea la insignia *Mira cuánto avanzaste*; si eso falla, el cuestionario igual queda guardado.
      *
-     * @param uid ID del usuario en Firebase.
+     * @param uid ID del usuario.
      * @param type cuestionario inicial o final.
      * @param answers 20 respuestas de 1 a 7, en orden.
      * @param demographics datos generales; obligatorios en el inicial y se ignoran en el final.

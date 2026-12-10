@@ -1,6 +1,6 @@
 package com.mhealt.app.data.repository
 
-import com.mhealt.app.data.remote.firebase.FirestoreProgressDataSource
+import com.mhealt.app.data.local.db.LocalProgressDataSource
 import com.mhealt.app.domain.model.ActivityDifficulty
 import com.mhealt.app.domain.model.ActivityTask
 import com.mhealt.app.domain.model.DailyProgress
@@ -10,14 +10,14 @@ import com.mhealt.app.domain.repository.ProgressRepository
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Implementa [ProgressRepository] con [FirestoreProgressDataSource].
+ * Implementa [ProgressRepository] con [LocalProgressDataSource].
  *
- * `completeTask`, `completePause` y `completePersonalTask` no lanzan excepciones: un error de Firestore se devuelve como resultado `Error`. `saveTaskSwap` y `claimLimitBonus`, en cambio, dejan pasar la excepción, como indica el contrato.
+ * `completeTask`, `completePause` y `completePersonalTask` no lanzan excepciones: un error de la base de datos local se devuelve como resultado `Error`. `saveTaskSwap` y `claimLimitBonus`, en cambio, dejan pasar la excepción, como indica el contrato.
  *
  * @since 0.8.0
  */
 class ProgressRepositoryImpl(
-    private val dataSource: FirestoreProgressDataSource = FirestoreProgressDataSource()
+    private val dataSource: LocalProgressDataSource = LocalProgressDataSource()
 ) : ProgressRepository {
 
     override suspend fun getTotalPoints(uid: String): Int =
@@ -71,7 +71,7 @@ class ProgressRepositoryImpl(
         usageMinutes: Int
     ): Int? = dataSource.claimLimitBonus(uid, date, limitMinutes, usageMinutes)
 
-    // Convierte cualquier error de Firestore en un resultado de error.
+    // Convierte cualquier error de la base de datos local en un resultado de error.
     private suspend fun safeCall(block: suspend () -> TaskCompletionResult): TaskCompletionResult {
         return try {
             block()

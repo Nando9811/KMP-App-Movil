@@ -4,7 +4,7 @@
 | Módulo | Qué tiene |
 |---|---|
 | `shared` | Lógica compartida: `domain` (modelos, reglas, casos de uso, interfaces de repositorios) y `data/memory` (repositorios en memoria, sin base de datos). |
-| `app` | App Android. Usa `shared`; su capa `data` (Firebase) no cambió. |
+| `app` | App Android. Usa `shared`. Versión de prueba: su capa `data` guarda todo en el celular (`data/local/db`), sin Firebase. |
 | `desktopApp` | App de escritorio con Compose Multiplatform. Usa `shared` con repositorios en memoria. |
 
 ## Cómo ejecutar

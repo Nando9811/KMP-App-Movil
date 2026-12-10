@@ -2,7 +2,7 @@ package com.mhealt.app.data.repository
 
 import android.content.Context
 import com.mhealt.app.data.local.preferences.QuestionnaireLocalStore
-import com.mhealt.app.data.remote.firebase.FirestoreQuestionnaireDataSource
+import com.mhealt.app.data.local.db.LocalQuestionnaireDataSource
 import com.mhealt.app.domain.model.nmpq.Demographics
 import com.mhealt.app.domain.model.nmpq.NmpqScore
 import com.mhealt.app.domain.model.nmpq.QuestionnaireStatus
@@ -12,7 +12,7 @@ import com.mhealt.app.sync.QuestionnaireUploadScheduler
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Implementa el repositorio del NMP-Q usando Firestore.
+ * Implementa el repositorio del NMP-Q usando la base de datos local.
  *
  * Desde la 0.13.0, si se da un [context], funciona también sin internet:
  * - Al guardar sin conexión, las respuestas quedan en el celular
@@ -25,7 +25,7 @@ import kotlin.coroutines.cancellation.CancellationException
  */
 class QuestionnaireRepositoryImpl(
     private val context: Context? = null,
-    private val dataSource: FirestoreQuestionnaireDataSource = FirestoreQuestionnaireDataSource()
+    private val dataSource: LocalQuestionnaireDataSource = LocalQuestionnaireDataSource()
 ) : QuestionnaireRepository {
 
     override suspend fun getStatus(uid: String): QuestionnaireStatus {
@@ -47,7 +47,7 @@ class QuestionnaireRepositoryImpl(
 
         if (appContext == null) return remote
 
-        // Se recuerda lo que dice Firestore y se suma lo que aún está por subir.
+        // Se recuerda lo que dice la base de datos local y se suma lo que aún está por subir.
         remote.initialCompletedAt?.let {
             QuestionnaireLocalStore.markDone(appContext, uid, QuestionnaireType.INITIAL, it)
         }
