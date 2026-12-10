@@ -79,6 +79,40 @@ Desde la terminal, en Linux o macOS:
 
 La versión de escritorio se abre con `./gradlew :desktopApp:run`.
 
+## Ejecutables
+
+| Archivo | Plataforma | Cómo instalarlo |
+|---|---|---|
+| `Equilibria-0.15.0-prueba-android.apk` | Android 8.0 o superior | Copiarlo al celular, abrirlo y permitir la instalación de apps de origen desconocido. |
+| `Equilibria-1.0.0-windows.exe` | Windows 10 u 11 (64 bits) | Doble clic y seguir el asistente. |
+| `Equilibria-1.0.0-windows.msi` | Windows 10 u 11 (64 bits) | Igual que el `.exe`; formato de Windows Installer, útil para instalar en varios equipos. |
+| `equilibria_1.0.0_amd64.deb` | Debian, Ubuntu y derivados | `sudo apt install ./equilibria_1.0.0_amd64.deb` |
+| `Equilibria-linux-portable.tar.gz` | Cualquier Linux de 64 bits | Descomprimir y abrir `Equilibria/bin/Equilibria`, sin instalar. |
+
+**En Windows:**
+
+- El `.exe` y el `.msi` instalan lo mismo; basta con uno de los dos. Incluyen su
+  propio Java, así que no hace falta instalar nada más.
+- Se instalan para el usuario actual, sin permisos de administrador, y crean un
+  acceso directo en el escritorio y en el menú Inicio (grupo *Equilibria*). El
+  asistente deja elegir la carpeta.
+- Como los instaladores no están firmados, Windows SmartScreen puede mostrar
+  *Windows protegió su PC*: tocar **Más información → Ejecutar de todas formas**.
+- Para desinstalar: *Configuración → Aplicaciones → Equilibria → Desinstalar*.
+- La versión de escritorio guarda los datos solo mientras está abierta (usa
+  los repositorios en memoria de `shared`).
+
+**Dónde conseguirlos:** los ejecutables no se suben al repositorio (la carpeta
+`ejecutables/` está en `.gitignore`). Los de Windows se descargan de la última
+ejecución del workflow *Instaladores de Windows* en la pestaña *Actions* de
+GitHub (artefacto *Equilibria-windows*), o con:
+
+```bash
+gh run download -R Nando9811/KMP-App-Movil -n Equilibria-windows
+```
+
+Los demás se generan con los comandos de la sección siguiente.
+
 ## Generar los ejecutables
 
 | Plataforma | Comando | Resultado |
@@ -116,8 +150,6 @@ La versión de escritorio se abre con `./gradlew :desktopApp:run`.
     -Porg.gradle.java.installations.paths=/ruta/al/jdk-25
   ```
 
-- La carpeta `ejecutables/` sirve para reunir los archivos generados y está en
-  `.gitignore`: los ejecutables no se suben al repositorio.
 
 Para generar el APK o el AAB firmados, ver
 [`docs/publicacion/PUBLICACION.md`](docs/publicacion/PUBLICACION.md) (llave de firma
