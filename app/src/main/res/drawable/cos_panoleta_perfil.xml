@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesorio "panoleta" visto de perfil. Generado con el estilo plano del erizo (v0.13.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50dp"
+    android:height="50dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FF5C8FE0"
+        android:strokeColor="#FF3A64AE"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M20,38 L38.2,32.4 64.9,31.6 80,36 72,51.1 52.4,71.6 36,82 25.8,72.4 18.7,52.9Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36.4,46 L36.3,46.7 35.8,47.6 35.3,48 34.3,48.4 33.7,48.4 32.7,48 32,47.3 31.6,46.3 31.6,45.7 32,44.7 32.7,44 33.7,43.6 34.3,43.6 35.3,44 36,44.7 36.4,45.7Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54.4,46 L54.3,46.7 53.8,47.6 53.3,48 52.3,48.4 51.7,48.4 50.7,48 50,47.3 49.6,46.3 49.6,45.7 50,44.7 50.7,44 51.7,43.6 52.3,43.6 53.3,44 54,44.7 54.4,45.7Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M42.4,60 L42.3,60.7 41.8,61.6 41.3,62 40.3,62.4 39.7,62.4 38.7,62 38,61.3 37.6,60.3 37.6,59.7 38,58.7 38.7,58 39.7,57.6 40.3,57.6 41.3,58 42,58.7 42.4,59.7Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40.4,72 L40.3,72.7 39.8,73.6 39.3,74 38.3,74.4 37.7,74.4 36.7,74 36,73.3 35.6,72.3 35.6,71.7 36,70.7 36.7,70 37.7,69.6 38.3,69.6 39.3,70 40,70.7 40.4,71.7Z" />
+</vector>

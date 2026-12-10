@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de la app después de abrirla (el mismo que se usaba antes). -->
+    <style name="Theme.Equilibria" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!--
+        Pantalla de inicio del sistema: fondo del ícono y erizo en el centro.
+        Al dibujarse la app, la intro animada (ui/splash/SplashIntro.kt) continúa
+        desde esta misma imagen y luego se pasa a Theme.Equilibria.
+    -->
+    <style name="Theme.Equilibria.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Equilibria</item>
+    </style>
+</resources>

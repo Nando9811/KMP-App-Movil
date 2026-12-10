@@ -1,0 +1,28 @@
+*.iml
+.gradle/
+.idea/
+local.properties
+.DS_Store
+/build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+secrets.properties
+# Datos de la llave de firma (ver docs/PUBLICACION.md)
+keystore.properties
+*.aab
+*.apk
+# Archivos generados por Kotlin
+.kotlin/
+
+# Configuración local de Firebase
+app/google-services.json
+
+*.exe
+ejecutables/
+
+# Material privado que no se publica
+privado/

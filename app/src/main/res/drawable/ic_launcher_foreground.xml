@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ícono de Equilibria: erizo de perfil en silueta (capa frontal y monocromática).
+    Tamaño de capa de ícono adaptativo (108 x 108 dp); el erizo cabe en la zona
+    segura de 66 dp del centro. El ojo es un hueco (evenOdd) para que se vea el
+    fondo, así la misma figura sirve como ícono temático de Android 13.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M27.61,60.95 L38.64,57.97 L38.91,56.3 L35.74,49.66 L43.05,50.55 L42.52,43.21 L48.99,46.71 L51.18,39.69 L55.93,45.31 L60.54,39.57 L62.9,46.54 L69.29,42.88 L68.95,50.23 L76.23,49.16 L73.22,55.87 L80.39,57.53 L75.14,62.69 L75.21,68.43 L39.85,68.43 Z M43.25,60.16 A2.45,2.45 0 1,0 48.15,60.16 A2.45,2.45 0 1,0 43.25,60.16 Z" />
+</vector>

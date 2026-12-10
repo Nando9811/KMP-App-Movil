@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesorio "gorro_lana" visto de perfil. Generado con el estilo plano del erizo (v0.13.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50dp"
+    android:height="50dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FFE0605E"
+        android:strokeColor="#FFA23B3B"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M16,74 L13,71.8 11.7,68.8 11.7,65.2 12.8,61.2 14.5,57.1 21.4,43 23.2,40.1 27.4,34.5 31.9,29.7 36,26 37.8,24.7 41.4,23 44.8,22.2 50,22 55.2,22.2 58.6,23 62.2,24.7 64,26 68.1,29.7 72.6,34.5 74.8,37.2 76.8,40.1 78.6,43 85.5,57.1 87.2,61.2 88.3,65.2 88.3,68.8 87,71.8 84,74 78.5,75.5 70.4,76.6 60.6,77.3 50,77.5 39.4,77.3 29.6,76.6 21.5,75.5Z" />
+    <path
+        android:strokeColor="#FFC24A4A"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,72 L29.3,48 27.9,40 25.7,30" />
+    <path
+        android:strokeColor="#FFC24A4A"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,72 L50,30" />
+    <path
+        android:strokeColor="#FFC24A4A"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M68,72 L70.7,48 72.1,40 74.3,30" />
+    <path
+        android:fillColor="#FFF28C86"
+        android:strokeColor="#FFA23B3B"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M12,66 L27.5,64.7 50,64.2 72.5,64.7 88,66 95.6,68.8 98.8,73 97,77.2 90,80 73.8,81.3 50,81.8 26.2,81.3 10,80 3,77.2 1.2,73 4.4,68.8Z" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16,68 L16,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,68 L24,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,68 L32,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M40,68 L40,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48,68 L48,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M56,68 L56,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M64,68 L64,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M72,68 L72,78" />
+    <path
+        android:strokeColor="#FFE87A75"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M80,68 L80,78" />
+    <path
+        android:fillColor="#FFFBEFE6"
+        android:strokeColor="#FFD9C4B4"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="M59,19 L58.6,21.5 58.2,22.7 56.8,24.9 54.9,26.6 53.7,27.2 51.3,27.9 48.7,27.9 47.5,27.6 45.1,26.6 44.1,25.8 42.4,23.9 41.8,22.7 41.1,20.3 41,19 41.4,16.5 41.8,15.3 43.2,13.1 44.1,12.2 46.3,10.8 48.7,10.1 51.3,10.1 52.5,10.4 54.9,11.4 55.9,12.2 57.6,14.1 58.2,15.3 58.9,17.7Z" />
+</vector>

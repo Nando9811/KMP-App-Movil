@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accesorio "gorra" visto de perfil. Generado con el estilo plano del erizo (v0.13.0). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50dp"
+    android:height="50dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="#FF2E62AE"
+        android:strokeColor="#FF24508F"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M60,72 L67.1,71 77.8,70.2 88.5,69.8 96,70 99.8,71 101.5,72.8 101,74.6 98,76 90.9,77 80.2,77.8 69.5,78.2 62,78 58.2,77 56.5,75.2 57,73.4Z" />
+    <path
+        android:fillColor="#FF3F7FD6"
+        android:strokeColor="#FF24508F"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M14,76 L11.2,74.2 9.9,71.7 9.9,68.6 10.9,65.2 12.5,61.7 19.6,49.4 21.5,46.7 23.6,44.1 26,41.6 31,37.2 33.6,35.4 36,34 38.4,32.9 41,32 43.5,31.5 46.1,31.1 48.7,31 53.7,31.5 58.3,32.7 62.7,34.7 64.9,36 66.9,37.6 68.8,39.4 70.5,41.5 75.8,50.9 78.1,55.2 80,59.6 81.3,64 81.7,68 80.7,71.5 78,74 72.9,75.8 65.3,77.1 56.1,77.9 46.1,78.4 36.1,78.4 26.9,78 19.2,77.2Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51,52 L50.7,53.7 50.4,54.5 49.3,55.9 47.8,57 46.9,57.5 45,57.9 43,57.9 42,57.8 40.2,57 39.4,56.5 38.1,55.2 37.6,54.5 37.1,52.9 37.1,51.1 37.3,50.3 38.1,48.8 38.7,48.1 40.2,47 41.1,46.5 43,46.1 45,46.1 46,46.2 47.8,47 48.6,47.5 49.9,48.8 50.4,49.5 50.9,51.1Z" />
+    <path
+        android:fillColor="#FFF2C230"
+        android:strokeColor="#FF24508F"
+        android:strokeWidth="1"
+        android:strokeLineJoin="round"
+        android:pathData="M48,30 L47.8,30.8 47,32 46.2,32.5 44.6,33 43.4,33 41.8,32.5 40.6,31.6 40,30.4 40,29.6 40.6,28.4 41.8,27.5 43.4,27 44.6,27 46.2,27.5 47.4,28.4 48,29.6Z" />
+</vector>

@@ -1,0 +1,54 @@
+
+<!-- Propósito: Declara los permisos y componentes principales de Equilibria
+     (proyecto MHealt), incluyendo la visibilidad de las aplicaciones instaladas.
+     La copia de seguridad está desactivada para que la analítica de uso no
+     salga del celular por esa vía (ver res/xml/data_extraction_rules.xml). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso para consultar las estadísticas de uso del dispositivo. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Nombres, íconos y tipo de las apps que se usan. Desde 0.13.0 ya no se pide
+         QUERY_ALL_PACKAGES (Google Play lo restringe): basta con ver las apps que tienen
+         ícono en el menú, que son las que el usuario abre. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <!-- Permite mostrar notificaciones en Android 13 o superior. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Vibración de los avisos y del final de las tareas, con la fuerza elegida (0.13.0). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Modo concentración: dejar pasar solo llamadas mientras se hace una tarea (0.13.0).
+         El usuario lo concede en Ajustes y puede quitarlo cuando quiera. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Equilibria"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Equilibria">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Equilibria.Starting">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono pequeño de las notificaciones: la silueta del erizo del ícono de la app,
+     recortada a la zona segura (72 x 72) y en blanco, como pide Android. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group android:translateX="-18" android:translateY="-18">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M27.61,60.95 L38.64,57.97 L38.91,56.3 L35.74,49.66 L43.05,50.55 L42.52,43.21 L48.99,46.71 L51.18,39.69 L55.93,45.31 L60.54,39.57 L62.9,46.54 L69.29,42.88 L68.95,50.23 L76.23,49.16 L73.22,55.87 L80.39,57.53 L75.14,62.69 L75.21,68.43 L39.85,68.43 Z M43.25,60.16 A2.45,2.45 0 1,0 48.15,60.16 A2.45,2.45 0 1,0 43.25,60.16 Z" />
+    </group>
+</vector>
