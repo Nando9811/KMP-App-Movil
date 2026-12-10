@@ -86,11 +86,22 @@ La versión de escritorio se abre con `./gradlew :desktopApp:run`.
 | Android (APK de prueba) | `./gradlew :app:assembleDebug` | `app/build/outputs/apk/debug/app-debug.apk` |
 | Linux (instalador `.deb`) | `./gradlew :desktopApp:packageDeb` | `desktopApp/build/compose/binaries/main/deb/` |
 | Linux (portable, sin instalar) | `./gradlew :desktopApp:createDistributable` | `desktopApp/build/compose/binaries/main/app/Equilibria/` (se abre con `bin/Equilibria`) |
-| Windows (`.msi`) | `gradlew.bat :desktopApp:packageMsi` | `desktopApp/build/compose/binaries/main/msi/` |
+| Windows (`.msi` y `.exe`) | En Windows: `gradlew.bat :desktopApp:packageMsi :desktopApp:packageExe`. Desde otro sistema: GitHub Actions (ver abajo) | `desktopApp/build/compose/binaries/main/msi/` y `exe/` |
 | macOS (`.dmg`) | `./gradlew :desktopApp:packageDmg` | `desktopApp/build/compose/binaries/main/dmg/` |
 
 - Cada instalador de escritorio se genera **solo en su sistema**: el `.msi` en
   Windows, el `.dmg` en macOS y el `.deb` en Linux.
+- **Windows sin tener Windows:** el workflow
+  [`.github/workflows/windows.yml`](.github/workflows/windows.yml) compila el
+  `.msi` y el `.exe` en una máquina Windows de GitHub. Se lanza en GitHub →
+  *Actions* → *Instaladores de Windows* → *Run workflow* (o con
+  `gh workflow run windows.yml`), y también al subir una etiqueta `v*`. Los
+  instaladores quedan como artefacto *Equilibria-windows* de esa ejecución.
+- Los instaladores de Windows usan el ícono `desktopApp/icons/equilibria.ico`,
+  crean acceso directo en el escritorio y en el menú Inicio, y se instalan para
+  el usuario actual (no piden permisos de administrador). Como no están firmados,
+  Windows SmartScreen puede avisar al abrirlos: *Más información → Ejecutar de
+  todas formas*.
 - El APK de prueba se instala en cualquier celular (activando la instalación de
   apps de origen desconocido), pero no sirve para Google Play. Para el APK o AAB
   firmados se necesita `keystore.properties` (ver abajo).

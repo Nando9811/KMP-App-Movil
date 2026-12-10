@@ -10,7 +10,8 @@
 ## Cómo ejecutar
 - Escritorio: `./gradlew :desktopApp:run`
 - Instalador de escritorio: `./gradlew :desktopApp:packageDistributionForCurrentOS`
-  (`.deb` en Linux, `.msi` en Windows, `.dmg` en macOS; cada uno solo en su sistema).
+  (`.deb` en Linux, `.msi`/`.exe` en Windows, `.dmg` en macOS; cada uno solo en su sistema).
+  Los de Windows se pueden generar con GitHub Actions (`.github/workflows/windows.yml`).
   Necesita un JDK con `jpackage`; el de Android Studio no lo trae.
 - Escritorio portable, sin instalar: `./gradlew :desktopApp:createDistributable`
 - Android: igual que antes (Run 'app' en Android Studio) o `./gradlew :app:assembleDebug`.

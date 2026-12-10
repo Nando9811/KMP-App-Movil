@@ -24,7 +24,8 @@ compose.desktop {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Deb)
             packageName = "Equilibria"
             packageVersion = "1.0.0"
-            description = "Equilibria: bienestar digital (versión de prueba)"
+            // Sin tildes: el instalador .msi de Windows no las muestra bien.
+            description = "Equilibria - bienestar digital"
             vendor = "Equilibria"
 
             // Instaladores de Windows (.msi y .exe). Solo se generan en Windows:
