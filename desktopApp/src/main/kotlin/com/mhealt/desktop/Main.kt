@@ -229,10 +229,34 @@ private fun UsageChart(values: List<Int>, limit: Int) {
 
 // ---------- Tareas ----------
 
+private enum class TaskFilter(val label: String) {
+    TODAS("Todas"),
+    MINDFULNESS("Mindfulness"),
+    OTRAS("Otras tareas");
+
+    fun matches(task: ActivityTask): Boolean {
+        val isMindfulness = task.category.equals("Mindfulness", ignoreCase = true)
+        return when (this) {
+            TODAS -> true
+            MINDFULNESS -> isMindfulness
+            OTRAS -> !isMindfulness
+        }
+    }
+}
+
 @Composable
 private fun TasksScreen(state: AppState, run: (suspend () -> Unit) -> Unit) {
     Title("Tareas del día", "2 fáciles, 2 medias y 1 difícil para descansar del celular")
-    state.tasks.forEach { task -> TaskRow(task, task.id in state.progress.completedTaskIds) { run { state.completeTask(task) } } }
+    var filter by remember { mutableStateOf(TaskFilter.TODAS) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TaskFilter.entries.forEach { f ->
+            val count = state.tasks.count { f.matches(it) }
+            FilterChip(selected = filter == f, onClick = { filter = f }, label = { Text("${f.label} ($count)") })
+        }
+    }
+    val visible = state.tasks.filter { filter.matches(it) }
+    if (visible.isEmpty()) Text("No hay tareas en esta categoría hoy.", color = Muted)
+    visible.forEach { task -> TaskRow(task, task.id in state.progress.completedTaskIds) { run { state.completeTask(task) } } }
 
     Panel {
         Text("Pausas y respiración", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -263,6 +287,19 @@ private fun TasksScreen(state: AppState, run: (suspend () -> Unit) -> Unit) {
 
 @Composable
 private fun TaskRow(task: ActivityTask, done: Boolean, onDone: () -> Unit) {
+    val totalSeconds = task.durationMinutes * 60
+    var started by remember(task.id) { mutableStateOf(false) }
+    var running by remember(task.id) { mutableStateOf(false) }
+    var elapsed by remember(task.id) { mutableStateOf(0) }
+
+    LaunchedEffect(running, task.id) {
+        while (running && elapsed < totalSeconds) {
+            kotlinx.coroutines.delay(1000)
+            elapsed++
+        }
+        if (elapsed >= totalSeconds) running = false
+    }
+
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -275,12 +312,62 @@ private fun TaskRow(task: ActivityTask, done: Boolean, onDone: () -> Unit) {
             }
             if (done) {
                 Text("Hecha", color = TealDark, fontWeight = FontWeight.SemiBold)
+            } else if (!started) {
+                Button(onClick = { started = true; running = true }) { Text("Iniciar tarea") }
             } else {
                 Button(onClick = onDone) { Text("Completar +${task.points}") }
             }
         }
+        if (started && !done) {
+            val finished = elapsed >= totalSeconds
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                TimerDial(elapsed, totalSeconds, Modifier.size(130.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        if (finished) "¡Tiempo cumplido!" else if (running) "Tarea en curso" else "En pausa",
+                        fontWeight = FontWeight.SemiBold, color = TealDark
+                    )
+                    Text("Transcurrido: ${clock(elapsed)} de ${clock(totalSeconds)}", color = Muted, fontSize = 13.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (!finished) {
+                            OutlinedButton(onClick = { running = !running }) { Text(if (running) "Pausar" else "Reanudar") }
+                        }
+                        OutlinedButton(onClick = { elapsed = 0; running = true }) { Text("Reiniciar") }
+                    }
+                }
+            }
+        }
     }
 }
+
+/** Cronómetro circular: el arco se llena con el tiempo y al centro va el tiempo restante. */
+@Composable
+private fun TimerDial(elapsed: Int, total: Int, modifier: Modifier) {
+    val fraction = if (total == 0) 1f else (elapsed.toFloat() / total).coerceIn(0f, 1f)
+    Box(modifier, contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val stroke = 12.dp.toPx()
+            val inset = stroke / 2
+            val arcSize = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke)
+            drawArc(
+                color = TealSoft, startAngle = 0f, sweepAngle = 360f, useCenter = false,
+                topLeft = Offset(inset, inset), size = arcSize,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(stroke)
+            )
+            drawArc(
+                color = if (fraction >= 1f) Amber else Teal, startAngle = -90f, sweepAngle = 360f * fraction, useCenter = false,
+                topLeft = Offset(inset, inset), size = arcSize,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(clock((total - elapsed).coerceAtLeast(0)), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
+            Text("restante", fontSize = 11.sp, color = Muted)
+        }
+    }
+}
+
+private fun clock(seconds: Int): String = "%02d:%02d".format(seconds / 60, seconds % 60)
 
 // ---------- Progreso ----------
 
