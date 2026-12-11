@@ -1,6 +1,9 @@
 
 package com.mhealt.app.ui.goals
 
+import com.mhealt.app.ui.goals.mindfulness.formatInterval
+import com.mhealt.app.data.local.preferences.MindfulnessPreference
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +70,8 @@ private val TextSecondary = Color(0xFF756D7D)
 @Composable
 fun GoalsScreen(
     onOpenReminders: () -> Unit = {},
-    onOpenInterventions: () -> Unit = {}
+    onOpenInterventions: () -> Unit = {},
+    onOpenMindfulness: () -> Unit = {}
 ) {
 
     val context = LocalContext.current
@@ -101,6 +105,14 @@ fun GoalsScreen(
     // Límite elegido en el formulario, a la espera de que confirme el aviso.
     var goalToConfirm by remember { mutableStateOf<Int?>(null) }
 
+    // Recordatorio de mindfulness (0.16.0).
+    val mindfulnessPreference = remember(context) {
+        MindfulnessPreference(context.applicationContext)
+    }
+    var mindfulnessStatus by remember {
+        mutableStateOf(formatMindfulnessStatus(mindfulnessPreference))
+    }
+
     // Estado de las intervenciones almacenadas.
     var interventionsStatus by remember {
         mutableStateOf(formatInterventionStatus(interventionPreference))
@@ -117,6 +129,7 @@ fun GoalsScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         remindersEnabled = reminderPreference.isReminderEnabled()
         interventionsStatus = formatInterventionStatus(interventionPreference)
+        mindfulnessStatus = formatMindfulnessStatus(mindfulnessPreference)
     }
 
     Scaffold(
@@ -283,6 +296,20 @@ fun GoalsScreen(
                     }
                 )
 
+                // Mindfulness en movimiento (0.16.0).
+                GoalOptionCard(
+                    title = "Mindfulness en movimiento",
+                    description = "40 tareas de yoga, tai chi, estiramientos y más",
+                    status = mindfulnessStatus,
+                    icon = Icons.Default.SelfImprovement,
+                    iconColor = Color(0xFF2E9E7B),
+                    iconBackground = Color(0xFFDFF3EC),
+                    statusColor = Color(0xFF2E9E7B),
+                    onClick = {
+                        onOpenMindfulness()
+                    }
+                )
+
                 Spacer(modifier = Modifier.height(4.dp))
 
                 // Mensaje de acompañamiento.
@@ -349,6 +376,17 @@ private fun formatReminderTime(hour: Int, minute: Int): String {
     val period = if (hour < 12) "a. m." else "p. m."
 
     return String.format("%02d:%02d %s", displayHour, minute, period)
+}
+
+// Resume el recordatorio de mindfulness y las tareas hechas hoy.
+private fun formatMindfulnessStatus(preference: MindfulnessPreference): String {
+    val reminder = if (preference.isReminderEnabled()) {
+        "Recordatorio " + formatInterval(preference.getIntervalMinutes()).lowercase()
+    } else {
+        "Recordatorio desactivado"
+    }
+    val done = preference.getDoneToday().size
+    return if (done > 0) "$reminder · $done hoy" else reminder
 }
 
 // Resume cuántas intervenciones están activadas.

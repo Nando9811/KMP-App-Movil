@@ -20,13 +20,13 @@ Ver [`KMP.md`](KMP.md).
 
 | | |
 |---|---|
-| **Versión actual** | `0.15.0` en Android (versión de prueba, sin Firebase); el instalador de escritorio usa `1.0.0` (`packageVersion` en `desktopApp/build.gradle.kts`) |
+| **Versión actual** | `0.16.0` en Android (versión de prueba, sin Firebase); el instalador de escritorio usa `1.0.0` (`packageVersion` en `desktopApp/build.gradle.kts`) |
 | **Repositorio** | [github.com/Nando9811/KMP-App-Movil](https://github.com/Nando9811/KMP-App-Movil), rama `main` |
 | **Nombre visible** | Equilibria (ícono: erizo blanco de perfil sobre fondo `#1E1B2E`) |
 | **Paquete** | `com.mhealt.app` |
 | **Android** | 8.0 o superior (API 26), dirigida a Android 16 (API 36) |
 
-> `versionName = "0.15.0"` y `versionCode = 5` en `app/build.gradle.kts`.
+> `versionName = "0.16.0"` y `versionCode = 6` en `app/build.gradle.kts`.
 
 ## Funcionalidades
 
@@ -39,6 +39,7 @@ Ver [`KMP.md`](KMP.md).
 | Límite diario | Límite de uso con avisos a 1 hora, a 30 minutos y al alcanzarlo. Un cambio de límite empieza a regir al día siguiente (para no hacer trampa con el día en curso); solo el primero rige de inmediato. |
 | Avisos | Notificaciones flotantes con el erizo según el mensaje, que abren la app al pulsarlas, con sonido propio a elegir (Erizo, Campanita, Gotita, Melodía, el del celular o sin sonido). |
 | Recordatorios | Hasta 3 recordatorios diarios a las horas elegidas. |
+| Mindfulness en movimiento | Nueva opción en Objetivos (0.16.0). 40 tareas de atención plena con movimiento ligero en seis grupos: escaneo corporal, yoga, tai chi, estiramientos, relajación muscular y limpieza u hogar. Cada tarea es una tarjeta con su logo y nombre (como las insignias); al tocarla muestra duración, momento del día, instrucciones paso a paso e *Iniciar*, que abre la pantalla completa fijada durante el tiempo promedio de la tarea. Recordatorio activable con frecuencia a elegir (30 min a 4 h, solo de 7:00 a 22:00): la notificación sugiere una tarea al azar acorde al momento del día (más activas en la mañana, más tranquilas en la noche) y al tocarla abre esa tarea. No suma puntos; registra las tareas hechas hoy y en total. |
 | Intervenciones | Pausas saludables con temporizador (1, 3 o 5 pts según la duración), respiración guiada con sonido de fondo (5 pts la primera del día) y descanso visual 20-20-20. |
 | Mascota | Erizo (por defecto se llama *Púas*) cuyo ánimo depende del uso de hoy frente al límite. Al abrir Inicio entra con una animación corta y queda quieto: feliz salta y se sienta de frente, normal camina y se queda de pie, preocupado (faltan 30 minutos o menos) llega deprisa y tiembla, triste (límite alcanzado) camina despacio y se tumba aburrido. Con dos insignias se desbloquean el gato (*Michi*) y el perro (*Toby*). |
 | Gamificación | Tareas del día, tareas personales, puntos (tope de 100 diarios), niveles, 14 insignias (cada una con su ícono) y racha con protector semanal (llama que crece con los días y calendario del mes). |
@@ -83,7 +84,7 @@ La versión de escritorio se abre con `./gradlew :desktopApp:run`.
 
 | Archivo | Plataforma | Cómo instalarlo |
 |---|---|---|
-| `Equilibria-0.15.0-prueba-android.apk` | Android 8.0 o superior | Copiarlo al celular, abrirlo y permitir la instalación de apps de origen desconocido. |
+| `Equilibria-0.16.0-prueba-android.apk` | Android 8.0 o superior | Copiarlo al celular, abrirlo y permitir la instalación de apps de origen desconocido. |
 | `Equilibria-1.0.0-windows.exe` | Windows 10 u 11 (64 bits) | Doble clic y seguir el asistente. |
 | `Equilibria-1.0.0-windows.msi` | Windows 10 u 11 (64 bits) | Igual que el `.exe`; formato de Windows Installer, útil para instalar en varios equipos. |
 | `equilibria_1.0.0_amd64.deb` | Debian, Ubuntu y derivados | `sudo apt install ./equilibria_1.0.0_amd64.deb` |
@@ -178,7 +179,7 @@ encajan las capas.
 | [`data/`](app/src/main/java/com/mhealt/app/data/README.md) | Base de datos local (`local/db/`), configuración guardada en el celular (`local/preferences/`) y resumen diario de uso (`device/`). Modelo de datos. |
 | [`domain/`](app/src/main/java/com/mhealt/app/domain/README.md) | Modelos, contratos y casos de uso. Reglas de puntos, racha, insignias, reto y NMP-Q. |
 | [`monitoring/`](app/src/main/java/com/mhealt/app/monitoring/README.md) | Cálculo del uso del celular con las estadísticas de Android. |
-| [`notifications/`](app/src/main/java/com/mhealt/app/notifications/README.md) | Avisos de límite, recordatorios y descanso visual. |
+| [`notifications/`](app/src/main/java/com/mhealt/app/notifications/README.md) | Avisos de límite, recordatorios, descanso visual y sugerencias de mindfulness. |
 | [`sync/`](app/src/main/java/com/mhealt/app/sync/README.md) | Guarda en la base local el uso de cada día terminado y la analítica de uso. |
 | [`ui/`](app/src/main/java/com/mhealt/app/ui/README.md) | Una carpeta por sección de la app (pantallas y ViewModel juntos), componentes compartidos y navegación. |
 | `MainActivity.kt` | Punto de entrada: crea los canales de notificación, programa los trabajos en segundo plano y abre la navegación. |

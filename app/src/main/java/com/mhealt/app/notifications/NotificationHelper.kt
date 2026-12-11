@@ -1,5 +1,6 @@
 package com.mhealt.app.notifications
 
+import com.mhealt.app.domain.model.mindfulness.MindfulnessTask
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
@@ -25,7 +26,7 @@ import com.mhealt.app.domain.model.PetMood
 /**
  * Centraliza las notificaciones de Equilibria.
  *
- * - Crea los canales (límite diario, recordatorios y descanso visual) con
+ * - Crea los canales (límite diario, recordatorios, descanso visual y mindfulness) con
  *   importancia alta, para que los avisos aparezcan flotando sobre la
  *   pantalla. Desde 0.13.0 los canales son silenciosos: el sonido elegido
  *   ([NotificationSound]) y la vibración los pone [AppFeedback], con el
@@ -46,8 +47,10 @@ object NotificationHelper {
     private const val GOAL_CHANNEL_BASE = "equilibria_v2_limite"
     private const val REMINDER_CHANNEL_BASE = "equilibria_v2_recordatorios"
     private const val VISUAL_REST_CHANNEL_BASE = "equilibria_v2_descanso_visual"
+    private const val MINDFULNESS_CHANNEL_BASE = "equilibria_v2_mindfulness"
 
     private const val VISUAL_REST_NOTIFICATION_ID = 1005
+    private const val MINDFULNESS_NOTIFICATION_ID = 1006
 
     /** ID del aviso "te quedan 30 minutos". */
     const val NOTIFICATION_ID_PREVENTIVE = 1001
@@ -74,7 +77,7 @@ object NotificationHelper {
     }
 
     /**
-     * Crea los tres canales de notificación con el sonido elegido y borra
+     * Crea los canales de notificación con el sonido elegido y borra
      * los que ya no se usan (otro sonido o versiones anteriores de la app).
      *
      * Se llama al abrir la app y antes de cada aviso.
@@ -87,7 +90,8 @@ object NotificationHelper {
         val channels = listOf(
             Triple(GOAL_CHANNEL_BASE, "Límite diario", "Avisos al acercarte o llegar a tu límite diario de uso."),
             Triple(REMINDER_CHANNEL_BASE, "Recordatorios diarios", "Recordatorios para revisar tus tareas."),
-            Triple(VISUAL_REST_CHANNEL_BASE, "Descanso visual", "Recordatorios para descansar la vista.")
+            Triple(VISUAL_REST_CHANNEL_BASE, "Descanso visual", "Recordatorios para descansar la vista."),
+            Triple(MINDFULNESS_CHANNEL_BASE, "Mindfulness", "Sugerencias de tareas de mindfulness con movimiento ligero.")
         ).map { (id, name, description) ->
             NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH).apply {
                 this.description = description
@@ -160,6 +164,25 @@ object NotificationHelper {
         show(context, VISUAL_REST_NOTIFICATION_ID, title, message, VISUAL_REST_CHANNEL_BASE, PetMood.PREOCUPADO)
     }
 
+    /**
+     * Sugiere una tarea de mindfulness (0.16.0). Al tocar el aviso se abre el módulo de
+     * mindfulness con el detalle de esa tarea, listo para iniciarla.
+     *
+     * @param context contexto de la app.
+     * @param task tarea sugerida.
+     */
+    fun showMindfulnessNotification(context: Context, task: MindfulnessTask) {
+        show(
+            context,
+            MINDFULNESS_NOTIFICATION_ID,
+            "Momento mindfulness: ${task.title}",
+            "${task.summary} Son ${task.durationMinutes} min. Toca para ver cómo hacerla.",
+            MINDFULNESS_CHANNEL_BASE,
+            PetMood.FELIZ,
+            mindfulnessTaskId = task.id
+        )
+    }
+
     @SuppressLint("MissingPermission")
     private fun show(
         context: Context,
@@ -167,7 +190,8 @@ object NotificationHelper {
         title: String,
         message: String,
         channelBase: String,
-        mood: PetMood
+        mood: PetMood,
+        mindfulnessTaskId: Int? = null
     ) {
         createNotificationChannel(context)
 
@@ -184,7 +208,7 @@ object NotificationHelper {
             .setStyle(NotificationCompat.BigTextStyle().bigText(message))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setContentIntent(openAppIntent(context, notificationId, studyTypeOf(notificationId), sentAt))
+            .setContentIntent(openAppIntent(context, notificationId, studyTypeOf(notificationId), sentAt, mindfulnessTaskId))
             .setAutoCancel(true)
 
         try {
@@ -217,6 +241,7 @@ object NotificationHelper {
         NOTIFICATION_ID_COMPLETED -> StudyNotificationType.LIMIT_REACHED
         NOTIFICATION_ID_REMINDER -> StudyNotificationType.REMINDER
         VISUAL_REST_NOTIFICATION_ID -> StudyNotificationType.VISUAL_REST
+        MINDFULNESS_NOTIFICATION_ID -> StudyNotificationType.MINDFULNESS
         else -> null
     }
 
@@ -240,7 +265,8 @@ object NotificationHelper {
         context: Context,
         requestCode: Int,
         studyType: StudyNotificationType?,
-        sentAt: Long
+        sentAt: Long,
+        mindfulnessTaskId: Int? = null
     ): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or
@@ -249,6 +275,7 @@ object NotificationHelper {
                 putExtra(EXTRA_STUDY_TYPE, studyType.key)
                 putExtra(EXTRA_SENT_AT, sentAt)
             }
+            if (mindfulnessTaskId != null) putExtra(MindfulnessLaunch.EXTRA_TASK_ID, mindfulnessTaskId)
         }
         return PendingIntent.getActivity(
             context,

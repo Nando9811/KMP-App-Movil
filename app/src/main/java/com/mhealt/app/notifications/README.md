@@ -12,6 +12,7 @@ app o se reinicie el celular.
 | Cercanía al límite diario | `DailyGoalWorker` | `DailyGoalWorkScheduler` | Cada 15 min, y de inmediato al abrir la app o fijar el primer límite | Siempre (desde `MainActivity`) |
 | Recordatorio diario | `DailyReminderWorker` | `DailyReminderScheduler` | Una vez al día, a la hora elegida | Objetivos → Recordatorios |
 | Descanso visual (regla 20-20-20) | `VisualRestWorker` | `VisualRestWorkScheduler` | Cada 15 min | Objetivos → Intervenciones |
+| Sugerencia de mindfulness (0.16.0) | `MindfulnessWorker` | `MindfulnessWorkScheduler` | Revisa cada 15 min; avisa según la frecuencia elegida (30 min a 4 h), solo de 7:00 a 22:00 | Objetivos → Mindfulness en movimiento |
 
 ### Límite diario (`DailyGoalWorker`)
 Compara el uso de hoy con el límite guardado en `GoalPreference` y avisa una
@@ -29,6 +30,14 @@ día siguiente, así que no hace falta borrarlas.
 ### Recordatorio diario (`DailyReminderWorker`)
 No es un trabajo periódico: es un trabajo único con retraso hasta la hora
 elegida. Al ejecutarse, muestra el aviso y programa el del día siguiente.
+
+### Mindfulness (`MindfulnessWorker`, 0.16.0)
+
+Si el recordatorio está activado y ya pasó la frecuencia elegida desde la última
+sugerencia, elige al azar una tarea acorde al momento del día
+(`SuggestMindfulnessTaskUseCase` de `shared`) y la muestra en el canal
+*Mindfulness*. Al tocar el aviso, `MindfulnessLaunch` lleva el id de la tarea a
+la navegación, que abre el módulo con el detalle de esa tarea.
 
 ### Descanso visual (`VisualRestWorker`)
 Avisa cada **20 minutos de uso acumulado** desde el último descanso completado

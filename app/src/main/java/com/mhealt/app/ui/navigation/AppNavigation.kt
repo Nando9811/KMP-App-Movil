@@ -1,5 +1,8 @@
 package com.mhealt.app.ui.navigation
 
+import androidx.compose.runtime.collectAsState
+import com.mhealt.app.ui.goals.mindfulness.MindfulnessScreen
+import com.mhealt.app.notifications.MindfulnessLaunch
 import com.mhealt.app.ui.setup.ProfileSetupRoute
 import com.mhealt.app.ui.setup.ProfileSetupViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -44,6 +47,9 @@ private const val SETTINGS_ROUTE = "settings"
 
 private const val INTERVENTIONS_ROUTE = "interventions"
 
+// Mindfulness en movimiento, dentro de Objetivos (0.16.0).
+private const val MINDFULNESS_ROUTE = "mindfulness"
+
 private const val CONSENT_DOCUMENT_ROUTE = "consent_document"
 private const val PROFILE_SETUP_ROUTE = "profile_setup"
 
@@ -85,6 +91,16 @@ fun AppNavigation(onSignedOut: () -> Unit) {
     val backStackEntry = navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry.value?.destination
 
+    // Al tocar una sugerencia de mindfulness se abre el módulo con esa tarea (0.16.0).
+    val pendingMindfulness by MindfulnessLaunch.pendingTaskId.collectAsState()
+    LaunchedEffect(pendingMindfulness) {
+        if (pendingMindfulness != null &&
+            navController.currentDestination?.route != MINDFULNESS_ROUTE
+        ) {
+            navController.navigate(MINDFULNESS_ROUTE) { launchSingleTop = true }
+        }
+    }
+
     Scaffold(
         bottomBar = {
             NavigationBar {
@@ -98,6 +114,8 @@ fun AppNavigation(onSignedOut: () -> Unit) {
                                         currentDestination?.route == REMINDERS_ROUTE) ||
                                 (destination == AppDestination.Goals &&
                                         currentDestination?.route == INTERVENTIONS_ROUTE) ||
+                                (destination == AppDestination.Goals &&
+                                        currentDestination?.route == MINDFULNESS_ROUTE) ||
                                 (destination == AppDestination.Profile &&
                                         currentDestination?.route == CONSENT_DOCUMENT_ROUTE) ||
                                 (destination == AppDestination.Profile &&
@@ -152,8 +170,13 @@ fun AppNavigation(onSignedOut: () -> Unit) {
             composable(AppDestination.Goals.route) {
                 GoalsScreen(
                     onOpenReminders = { navController.navigate(REMINDERS_ROUTE) },
-                    onOpenInterventions = { navController.navigate(INTERVENTIONS_ROUTE) }
+                    onOpenInterventions = { navController.navigate(INTERVENTIONS_ROUTE) },
+                    onOpenMindfulness = { navController.navigate(MINDFULNESS_ROUTE) }
                 )
+            }
+
+            composable(MINDFULNESS_ROUTE) {
+                MindfulnessScreen(onBack = { navController.navigateUp() })
             }
 
             // Recordatorios e Intervenciones se guardan solos (0.14.0).

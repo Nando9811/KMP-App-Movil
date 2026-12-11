@@ -1,6 +1,8 @@
 
 package com.mhealt.app
 
+import com.mhealt.app.notifications.MindfulnessLaunch
+import com.mhealt.app.notifications.MindfulnessWorkScheduler
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -51,6 +53,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         NotificationHelper.recordOpenedFrom(this, intent)
+        MindfulnessLaunch.handle(intent)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +70,12 @@ class MainActivity : ComponentActivity() {
 
         // Analítica de uso: ¿se abrió tocando un aviso? (0.13.0)
         if (savedInstanceState == null) NotificationHelper.recordOpenedFrom(this, intent)
+
+        // ¿Se abrió tocando una sugerencia de mindfulness? Se abre esa tarea (0.16.0).
+        if (savedInstanceState == null) MindfulnessLaunch.handle(intent)
+
+        // Recordatorio de mindfulness: se vuelve a programar si está activado (0.16.0).
+        MindfulnessWorkScheduler.sync(this)
 
         // Programar la comprobación periódica del objetivo diario.
         DailyGoalWorkScheduler.schedule(this)

@@ -27,7 +27,9 @@ enum class StudyNotificationType(val key: String) {
     LIMIT_THIRTY_MINUTES("limite_30min"),
     LIMIT_REACHED("limite_alcanzado"),
     REMINDER("recordatorio"),
-    VISUAL_REST("descanso_visual");
+    VISUAL_REST("descanso_visual"),
+    /** Sugerencia de una tarea de mindfulness (0.16.0). */
+    MINDFULNESS("mindfulness");
 
     /** Funciones de apoyo de [StudyNotificationType]. */
     companion object {
